@@ -32,6 +32,11 @@
       touch-action: manipulation;
     }
 
+    html, body {
+      touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+
     body {
       font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
       background-color: #FFF9FC;
@@ -2701,14 +2706,37 @@
     // 14. イベントリスナー初期化
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
-      // iOS Safari のダブルタップズームを強制的に防止
+      // iOS Safari の素早い連打によるダブルタップズームを強制的に防止
       let lastTouchEndTime = 0;
       document.addEventListener('touchend', (e) => {
         const now = Date.now();
-        if (now - lastTouchEndTime <= 300) {
+        if (now - lastTouchEndTime <= 450) {
           e.preventDefault();
         }
         lastTouchEndTime = now;
+      }, { passive: false });
+
+      // 盤面内でのピンチ・ダブルタップズームを直接ブロック
+      const boardWrapperEl = document.querySelector('.board-wrapper');
+      if (boardWrapperEl) {
+        boardWrapperEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        let lastBoardTap = 0;
+        boardWrapperEl.addEventListener('touchend', (e) => {
+          const now = Date.now();
+          if (now - lastBoardTap <= 450) {
+            e.preventDefault();
+          }
+          lastBoardTap = now;
+        }, { passive: false });
+      }
+
+      document.addEventListener('gesturestart', (e) => {
+        e.preventDefault();
       }, { passive: false });
 
       document.addEventListener('dblclick', (e) => {
