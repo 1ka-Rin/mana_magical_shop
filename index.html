@@ -1367,22 +1367,6 @@
       `;
     }
 
-    function createSimpleAssetHtml(filename, fallbackSvg, altText = '') {
-      return `
-        <div class="w-full h-full flex items-center justify-center relative pointer-events-none">
-          <img 
-            src="./images/${filename}" 
-            alt="${altText}" 
-            class="w-full h-full object-contain rounded-lg"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="w-full h-full items-center justify-center hidden">
-            ${fallbackSvg}
-          </div>
-        </div>
-      `;
-    }
-
     // ==========================================
     // 7. カテゴリ＆キャラクター解放判定ロジック
     // ==========================================
