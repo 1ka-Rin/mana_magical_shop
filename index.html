@@ -437,17 +437,17 @@
           </div>
 
           <!-- 吹き出し（欲しいアイテム） -->
-          <div id="order-bubble" class="speech-bubble flex-1 p-2.5 flex items-center justify-between gap-2 min-h-[78px]">
-            <div class="flex items-center gap-2 min-w-0">
+          <div id="order-bubble" class="speech-bubble flex-1 min-w-0 p-2.5 flex items-center justify-between gap-2 min-h-[78px] overflow-hidden">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
               <div id="order-item-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 flex items-center justify-center shrink-0 p-1 transition-colors">
                 <!-- JSで欲しいアイテム画像を描画 -->
               </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1 flex-wrap">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1 flex-wrap min-w-0">
                   <span id="order-customer-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#F3E8FF] text-[#7C5C99]">
                     来店中
                   </span>
-                  <span id="order-affinity-mini" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#FFF0F6] text-[#FF6392]">
+                  <span id="order-affinity-mini" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#FFF0F6] text-[#FF6392] max-w-full truncate">
                     ♥ Lv.0
                   </span>
                 </div>
@@ -680,11 +680,12 @@
       clothes: {
         id: 'clothes',
         name: 'コーデアイテム',
+        compactLabel: 'コーデ<br>アイテム',
         unlockDeliveries: 20,
-        bgColor: '#FFE4F0',      // パステルピンク
-        compactColor: '#FF9EC7',
-        borderColor: '#FF85B8',
-        badgeColor: '#E91E63',
+        bgColor: '#FFE0F2',      // はっきりしたピンク
+        compactColor: '#FF8AC8',
+        borderColor: '#FF5CB2',
+        badgeColor: '#D61F78',
         icon: '👗',
         items: {
           1: { level: 1, name: 'Tシャツ', file: 'tops.png' },
@@ -697,11 +698,12 @@
       toy: {
         id: 'toy',
         name: 'おもちゃ',
+        compactLabel: 'おもちゃ',
         unlockDeliveries: 30,
-        bgColor: '#FFE4E4',      // パステルレッド
-        compactColor: '#FF9494',
-        borderColor: '#FF7A7A',
-        badgeColor: '#E53935',
+        bgColor: '#FFE3D6',      // コーラル・アプリコット系（ピンクと明確に区別）
+        compactColor: '#FF8F6B',
+        borderColor: '#F2643D',
+        badgeColor: '#C93A16',
         icon: '🧸',
         items: {
           1: { level: 1, name: 'パズル', file: 'jigsaw_puzzle.png' },
@@ -730,7 +732,8 @@
       },
       chinese: {
         id: 'chinese',
-        name: '食べ物（中華）',
+        name: '食べ物(中華)',
+        compactLabel: '食べ物<br>(中華)',
         unlockDeliveries: 50,
         bgColor: '#FFEDD6',      // パステルオレンジ
         compactColor: '#FFB36B',
@@ -822,16 +825,7 @@
         unlockDesc: '花カテゴリ解放後',
         wantMode: 'all_unlocked',
         titles: buildCharacterTitles('ゆき', '奪う・押し付ける魔法', { 20: '自己の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#e6fcf5"/>
-            <circle cx="40" cy="44" r="22" fill="#ffe5d9"/>
-            <path d="M18 42 C18 20 62 20 62 42 C64 56 58 66 54 66 C52 54 50 44 40 44 C30 44 28 54 26 66 C22 66 16 56 18 42 Z" fill="#7CE0C3"/>
-            <circle cx="33" cy="43" r="3" fill="#3d5a58"/><circle cx="47" cy="43" r="3" fill="#3d5a58"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/><ellipse cx="52" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/>
-            <path d="M37 50 Q40 53 43 50" stroke="#e07a8c" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       azusa: {
         id: 'azusa',
@@ -848,17 +842,75 @@
           { cat: 'sweets', level: 4 },  // プリン
           { cat: 'toy', level: 3 },     // ピコピコハンマー
           { cat: 'toy', level: 1 },     // パズル
-          { cat: 'clothes', level: 4 }  // 腕時計
+          { cat: 'clothes', level: 4 }, // 腕時計
+          { cat: 'toy', level: 4 },     // うさぎのぬいぐるみ
+          { cat: 'clothes', level: 5 }, // ドレス
+          { cat: 'paper', level: 4 },   // 本
+          { cat: 'paper', level: 3 }    // カッター
         ],
         titles: buildCharacterTitles('あずさ', '処理する魔法', { 20: '尊厳の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#f3f4f6"/>
-            <circle cx="40" cy="44" r="22" fill="#ffe5d9"/>
-            <path d="M18 42 C18 20 62 20 62 42 L60 66 L20 66 Z" fill="#D6D9DE"/>
-            <circle cx="33" cy="43" r="3" fill="#4b5563"/><circle cx="47" cy="43" r="3" fill="#4b5563"/>
-            <path d="M37 51 Q40 53 43 51" stroke="#6b7280" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
+      },
+      meirin: {
+        id: 'meirin',
+        name: 'メイリン',
+        file: 'meirin.png',
+        themeColor: '#FF8EB8',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'chinese', // 食べ物(中華)解放後
+        unlockDesc: '食べ物(中華)カテゴリ解放後',
+        wantMode: 'list',
+        wants: [
+          { cat: 'chinese', level: 1 }, // 餃子
+          { cat: 'chinese', level: 2 }, // ごま団子
+          { cat: 'chinese', level: 3 }, // 肉まん
+          { cat: 'chinese', level: 4 }, // チャーハン
+          { cat: 'chinese', level: 5 }  // ラーメン
+        ],
+        titles: buildCharacterTitles('メイリン', '分裂させる魔法', { 20: '記憶の欠落' }),
+        fallbackSvg: ''
+      },
+      inaba: {
+        id: 'inaba',
+        name: 'イナバ',
+        file: 'inaba.png',
+        themeColor: '#E62E2D',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'gem',
+        unlockDesc: '宝石カテゴリ解放後',
+        wantMode: 'list',
+        wants: [
+          { cat: 'gem', level: 2 }, // 原石
+          { cat: 'gem', level: 3 }, // 宝石
+          { cat: 'toy', level: 4 }  // うさぎのぬいぐるみ
+        ],
+        titles: buildCharacterTitles('イナバ', '幻術を見せる魔法', {
+          5: 'イナバの信者',
+          10: 'イナバの狂信者',
+          20: '常識の欠落'
+        }),
+        fallbackSvg: ''
+      },
+      momoko: {
+        id: 'momoko',
+        name: 'ももこ',
+        file: 'momoko.png',
+        themeColor: '#243B6B',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'clothes', // コーデアイテム解放後
+        unlockDesc: 'コーデアイテムカテゴリ解放後',
+        wantMode: 'list',
+        wants: [
+          { cat: 'gem', level: 4 },     // 指輪
+          { cat: 'gem', level: 5 },     // ティアラ
+          { cat: 'clothes', level: 3 }, // ワンピース
+          { cat: 'clothes', level: 5 }  // ドレス
+        ],
+        titles: buildCharacterTitles('ももこ', '意識を背けさせる魔法', { 20: '愛情の欠落' }),
+        fallbackSvg: ''
       },
       meirin: {
         id: 'meirin',
@@ -964,17 +1016,7 @@
           { cat: 'clothes', level: 4 }  // 腕時計
         ],
         titles: buildCharacterTitles('わかな', '時間を巻き戻す魔法', { 20: '日常の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#f5f3ff"/>
-            <path d="M18 44 C18 20 62 20 62 44 C62 56 56 64 50 64 L30 64 C24 64 18 56 18 44 Z" fill="#C7A6F5"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 40 Q40 24 61 40" fill="#C7A6F5"/>
-            <circle cx="33" cy="43" r="3" fill="#5e4b8b"/><circle cx="47" cy="43" r="3" fill="#5e4b8b"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/><ellipse cx="52" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/>
-            <path d="M36 50 Q40 53 44 50" stroke="#9575cd" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       chisato: {
         id: 'chisato',
@@ -992,17 +1034,7 @@
           { cat: 'paper', level: 4 }   // 本
         ],
         titles: buildCharacterTitles('チサト', '状態を維持する魔法', { 20: '未来の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#ecfdf5"/>
-            <path d="M17 44 C17 19 63 19 63 44 C63 58 58 67 52 67 L28 67 C22 67 17 58 17 44 Z" fill="#2E6F40"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 39 Q40 24 61 39" fill="#2E6F40"/>
-            <circle cx="33" cy="43" r="3" fill="#2E6F40"/><circle cx="47" cy="43" r="3" fill="#2E6F40"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/><ellipse cx="52" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/>
-            <path d="M37 50 Q40 52 43 50" stroke="#c96480" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       kokone: {
         id: 'kokone',
@@ -1022,17 +1054,7 @@
           { cat: 'paper', level: 4 }   // 本
         ],
         titles: buildCharacterTitles('ここね', '望むままに修復する魔法', { 20: '生命の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fffbeb"/>
-            <circle cx="20" cy="36" r="11" fill="#ffe28a"/><circle cx="60" cy="36" r="11" fill="#ffe28a"/>
-            <circle cx="40" cy="44" r="22" fill="#ffe5d9"/>
-            <path d="M18 42 C18 18 62 18 62 42 C62 48 56 44 52 38 C46 32 34 32 28 38 C24 44 18 48 18 42 Z" fill="#ffd970"/>
-            <circle cx="33" cy="43" r="3.2" fill="#6b5325"/><circle cx="47" cy="43" r="3.2" fill="#6b5325"/>
-            <circle cx="32" cy="42" r="1.1" fill="#ffffff"/><circle cx="46" cy="42" r="1.1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3.5" ry="2" fill="#ff9ebb"/><ellipse cx="52" cy="48" rx="3.5" ry="2" fill="#ff9ebb"/>
-            <path d="M36 50 Q40 54 44 50" stroke="#e05780" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       yuuhi: {
         id: 'yuuhi',
@@ -1053,17 +1075,7 @@
           { cat: 'flower', level: 5 }   // 花束
         ],
         titles: buildCharacterTitles('ゆうひ', '空間を切り裂く魔法', { 20: '正銘の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fff7ed"/>
-            <path d="M16 42 L22 22 L34 26 L40 18 L46 26 L58 22 L64 42 Z" fill="#FF9642"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 39 Q40 24 61 39" fill="#FF9642"/>
-            <circle cx="33" cy="43" r="3.2" fill="#7c2d12"/><circle cx="47" cy="43" r="3.2" fill="#7c2d12"/>
-            <circle cx="32" cy="42" r="1.1" fill="#ffffff"/><circle cx="46" cy="42" r="1.1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3.2" ry="1.8" fill="#ff9ebb"/><ellipse cx="52" cy="48" rx="3.2" ry="1.8" fill="#ff9ebb"/>
-            <path d="M35 49 Q40 55 45 49 Z" fill="#ea580c"/>
-          </svg>`
+        fallbackSvg: ''
       },
       missme: {
         id: 'missme',
@@ -1077,20 +1089,31 @@
         wantMode: 'list',
         wants: [
           { cat: 'toy', level: 3 },    // ピコピコハンマー
-          { cat: 'sweets', level: 3 }  // チョコレート
+          { cat: 'sweets', level: 3 }, // チョコレート
+          { cat: 'paper', level: 1 },  // 鉛筆
+          { cat: 'flower', level: 5 }  // 花束
         ],
         titles: buildCharacterTitles('ミスミー', '答えさせる魔法', { 20: '選択の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#f3f4f6"/>
-            <circle cx="22" cy="30" r="10" fill="#33333D"/><circle cx="58" cy="30" r="10" fill="#33333D"/>
-            <path d="M18 44 C18 20 62 20 62 44 L60 66 L20 66 Z" fill="#33333D"/>
-            <circle cx="40" cy="44" r="21" fill="#fff0eb"/>
-            <path d="M19 39 L30 33 L40 40 L50 33 L61 39 L61 28 L19 28 Z" fill="#33333D"/>
-            <circle cx="33" cy="44" r="3" fill="#e11d48"/><circle cx="47" cy="44" r="3" fill="#e11d48"/>
-            <circle cx="32" cy="43" r="1" fill="#ffffff"/><circle cx="46" cy="43" r="1" fill="#ffffff"/>
-            <path d="M37 51 L43 51" stroke="#6b4453" stroke-width="2" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
+      },
+      hoshinosei: {
+        id: 'hoshinosei',
+        name: '星野セイ',
+        file: 'hoshinosei.png',
+        themeColor: '#8E2443',
+        rarity: 'rare',
+        weight: 0.5,
+        unlockCategory: 'gem', // 宝石解放後
+        unlockDesc: 'レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'gem', level: 3 },     // 宝石
+          { cat: 'paper', level: 5 },   // 怪しい本
+          { cat: 'chinese', level: 3 }, // 肉まん
+          { cat: 'clothes', level: 5 }  // ドレス
+        ],
+        titles: buildCharacterTitles('星野セイ', '混沌の歌姫', { 6: '星野セイのファン', 10: '星野セイの大ファン' }),
+        fallbackSvg: ''
       },
       hoshinosei: {
         id: 'hoshinosei',
@@ -1137,16 +1160,7 @@
           { cat: 'flower', level: 4 }  // 花冠
         ],
         titles: buildCharacterTitles('くろの', '破壊の魔女', { 6: 'くろのの協力者', 10: 'くろのの契約者' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#f3e8ff"/>
-            <path d="M16 45 C16 18 64 18 64 45 C64 60 58 68 52 68 L28 68 C22 68 16 60 16 45 Z" fill="#5B2C83"/>
-            <circle cx="40" cy="44" r="21" fill="#fff0eb"/>
-            <path d="M19 40 Q40 23 61 40" fill="#5B2C83"/>
-            <circle cx="33" cy="43" r="3" fill="#c084fc"/><circle cx="47" cy="43" r="3" fill="#c084fc"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <path d="M37 51 Q40 53 43 51" stroke="#6b21a8" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       yamino: {
         id: 'yamino',
@@ -1166,14 +1180,7 @@
           { cat: 'paper', level: 5 }  // 怪しい本
         ],
         titles: buildCharacterTitles('やみの', '闇の医者', { 6: 'やみのの患者', 10: 'やみのの被検体' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#1f2937"/>
-            <path d="M16 45 C16 18 64 18 64 45 L62 68 L18 68 Z" fill="#111114"/>
-            <circle cx="40" cy="44" r="21" fill="#e5e7eb"/>
-            <circle cx="33" cy="43" r="3" fill="#ef4444"/><circle cx="47" cy="43" r="3" fill="#ef4444"/>
-            <path d="M36 51 L44 51" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       ichika: {
         id: 'ichika',
@@ -1193,16 +1200,7 @@
           { cat: 'toy', level: 4 }      // うさぎのぬいぐるみ
         ],
         titles: buildCharacterTitles('壱歌', '一番星を目指す優等生の少女'),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#f3f4f6"/>
-            <path d="M17 45 C17 18 63 18 63 45 L62 67 L18 67 Z" fill="#3A3D42"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 39 Q40 24 61 39" fill="#3A3D42"/>
-            <circle cx="33" cy="43" r="3" fill="#64748b"/><circle cx="47" cy="43" r="3" fill="#64748b"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <path d="M37 51 Q40 53 43 51" stroke="#64748b" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       asuka: {
         id: 'asuka',
@@ -1222,17 +1220,7 @@
           { cat: 'sweets', level: 4 }   // プリン
         ],
         titles: buildCharacterTitles('あすか', '笑顔を咲かせる陽だまりの少女'),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fffbeb"/>
-            <circle cx="20" cy="30" r="10" fill="#FFAE34"/><circle cx="60" cy="30" r="10" fill="#FFAE34"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 40 Q40 23 61 40" fill="#FFAE34"/>
-            <circle cx="33" cy="43" r="3.2" fill="#92400e"/><circle cx="47" cy="43" r="3.2" fill="#92400e"/>
-            <circle cx="32" cy="42" r="1.1" fill="#ffffff"/><circle cx="46" cy="42" r="1.1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3.2" ry="1.8" fill="#ff9ebb"/><ellipse cx="52" cy="48" rx="3.2" ry="1.8" fill="#ff9ebb"/>
-            <path d="M35 49 Q40 55 45 49 Z" fill="#f59e0b"/>
-          </svg>`
+        fallbackSvg: ''
       },
       tokiha: {
         id: 'tokiha',
@@ -1252,16 +1240,7 @@
           { cat: 'chinese', level: 5 }  // ラーメン
         ],
         titles: buildCharacterTitles('トキハ', '夜に生きる吸血鬼の少女'),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fff1f2"/>
-            <path d="M16 44 C16 17 64 17 64 44 C64 59 58 68 52 68 L28 68 C22 68 16 59 16 44 Z" fill="#801838"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 39 Q40 23 61 39" fill="#801838"/>
-            <circle cx="33" cy="43" r="3" fill="#be123c"/><circle cx="47" cy="43" r="3" fill="#be123c"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <path d="M37 51 Q40 53 43 51" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
+        fallbackSvg: ''
       },
       iris: {
         id: 'iris',
@@ -1280,17 +1259,7 @@
           { cat: 'chinese', level: 4 }  // チャーハン
         ],
         titles: buildCharacterTitles('いりす', '虹に憧れる電脳少女'),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fdf2f8"/>
-            <circle cx="19" cy="34" r="10" fill="#FF1E8E"/><circle cx="61" cy="34" r="10" fill="#FF1E8E"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M18 41 C18 19 62 19 62 41 Q40 28 18 41 Z" fill="#FF1E8E"/>
-            <circle cx="33" cy="43" r="3.2" fill="#831843"/><circle cx="47" cy="43" r="3.2" fill="#831843"/>
-            <circle cx="32" cy="42" r="1.1" fill="#ffffff"/><circle cx="46" cy="42" r="1.1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3.5" ry="2" fill="#ff85a2"/><ellipse cx="52" cy="48" rx="3.5" ry="2" fill="#ff85a2"/>
-            <path d="M35 49 Q40 55 45 49 Z" fill="#db2777"/>
-          </svg>`
+        fallbackSvg: ''
       }
     };
 
@@ -1308,21 +1277,6 @@
       soundEnabled: true
     };
 
-    function createInitialCharactersState() {
-      const state = {};
-      CHARACTER_ORDER.forEach(id => {
-        const charDef = NAMED_CHARACTERS[id];
-        // 通常キャラかつ初期カテゴリ（花）のキャラのみ最初から図鑑に表示
-        const initiallyVisible = charDef.rarity === 'normal' && charDef.unlockCategory === 'flower';
-        state[id] = {
-          met: initiallyVisible,
-          clearCount: 0,
-          unlockedWants: []
-        };
-      });
-      return state;
-    }
-
     let currentTab = 'items';
 
     let dragState = {
@@ -1333,6 +1287,19 @@
       startY: 0,
       hasMoved: false
     };
+
+    function createDefaultCharactersProgress() {
+      const progress = {};
+      CHARACTER_ORDER.forEach(charId => {
+        const charDef = NAMED_CHARACTERS[charId];
+        progress[charId] = {
+          met: charDef.rarity === 'normal' && charDef.unlockCategory === 'flower',
+          clearCount: 0,
+          unlockedWants: []
+        };
+      });
+      return progress;
+    }
 
     // ==========================================
     // 4. サウンドエフェクト (Tone.js)
@@ -1360,8 +1327,6 @@
           synth.triggerAttackRelease('C6', '32n', now);
         } else if (type === 'move') {
           synth.triggerAttackRelease('G5', '32n', now);
-        } else if (type === 'trash') {
-          synth.triggerAttackRelease('D4', '16n', now);
         } else if (type === 'merge') {
           synth.triggerAttackRelease(['E5', 'G5', 'C6'], '16n', now);
         } else if (type === 'deliver') {
@@ -1377,11 +1342,13 @@
           synth.triggerAttackRelease(['E5', 'B5'], '16n', now + 0.12);
           synth.triggerAttackRelease(['G5', 'D6'], '16n', now + 0.24);
           synth.triggerAttackRelease(['C6', 'E6', 'G6'], '4n', now + 0.36);
+        } else if (type === 'trash') {
+          synth.triggerAttackRelease('E4', '32n', now);
         } else if (type === 'error') {
           synth.triggerAttackRelease('A3', '32n', now);
         }
       } catch (e) {
-        // 音声再生不可時はスキップ
+        // 音声再生エラーは無視
       }
     }
 
@@ -1392,7 +1359,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
       } catch (e) {
-        console.warn('セーブデータの保存に失敗:', e);
+        console.warn('セーブデータの保存に失敗しました:', e);
       }
     }
 
@@ -1401,32 +1368,55 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          const baseChars = createInitialCharactersState();
-          CHARACTER_ORDER.forEach(id => {
-            if (parsed.characters && parsed.characters[id]) {
-              baseChars[id] = { ...baseChars[id], ...parsed.characters[id] };
-            }
+          const defaultChars = createDefaultCharactersProgress();
+          const mergedChars = {};
+          CHARACTER_ORDER.forEach(charId => {
+            mergedChars[charId] = {
+              ...defaultChars[charId],
+              ...(parsed.characters?.[charId] || {})
+            };
           });
 
           gameState = {
             ...gameState,
             ...parsed,
-            unlockedCategories: parsed.unlockedCategories || ['flower'],
-            discoveredItems: parsed.discoveredItems || ['flower:1'],
-            characters: baseChars
+            board: Array.isArray(parsed.board) && parsed.board.length === BOARD_SIZE * BOARD_SIZE
+              ? parsed.board
+              : Array(BOARD_SIZE * BOARD_SIZE).fill(null),
+            unlockedCategories: Array.isArray(parsed.unlockedCategories) && parsed.unlockedCategories.length > 0
+              ? parsed.unlockedCategories
+              : ['flower'],
+            discoveredItems: Array.isArray(parsed.discoveredItems) && parsed.discoveredItems.length > 0
+              ? parsed.discoveredItems
+              : ['flower:1'],
+            characters: mergedChars,
+            soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true
           };
 
-          ensureAllUnlockedCompactsExist();
-
+          const hasFlowerCompact = gameState.board.some(
+            cell => cell && cell.type === 'compact' && (cell.category || 'flower') === 'flower'
+          );
+          if (!hasFlowerCompact) {
+            spawnCompactForCategory('flower');
+          }
           if (!gameState.currentCustomer) {
             spawnNextCustomer();
           }
           return;
         }
       } catch (e) {
-        console.warn('セーブデータの読み込みに失敗:', e);
+        console.warn('セーブデータの読み込みに失敗しました:', e);
       }
       initNewGame();
+    }
+
+    function spawnCompactForCategory(catId) {
+      const emptyIdx = gameState.board.findIndex(cell => cell === null);
+      if (emptyIdx !== -1) {
+        gameState.board[emptyIdx] = { type: 'compact', category: catId };
+        return emptyIdx;
+      }
+      return -1;
     }
 
     function initNewGame() {
@@ -1437,12 +1427,10 @@
         totalDeliveries: 0,
         unlockedCategories: ['flower'],
         discoveredItems: ['flower:1'],
-        characters: createInitialCharactersState(),
+        characters: createDefaultCharactersProgress(),
         soundEnabled: gameState.soundEnabled
       };
-      // 左上に【花】カテゴリの魔法のコンパクトを配置
       gameState.board[0] = { type: 'compact', category: 'flower' };
-      // 最初にすぐマージ体験できるよう花の種を2つ配置
       gameState.board[1] = { type: 'item', category: 'flower', level: 1 };
       gameState.board[6] = { type: 'item', category: 'flower', level: 1 };
 
@@ -1450,53 +1438,8 @@
       saveGame();
     }
 
-    /**
-     * 解放済みカテゴリに対応するコンパクトが盤面にあるか確認し、なければ空きマスに配置
-     */
-    function ensureAllUnlockedCompactsExist() {
-      gameState.unlockedCategories.forEach(catId => {
-        const exists = gameState.board.some(
-          cell => cell && cell.type === 'compact' && cell.category === catId
-        );
-        if (!exists) {
-          spawnCompactForCategory(catId);
-        }
-      });
-    }
-
-    /**
-     * 指定カテゴリの魔法のコンパクトを空きマスに配置（空きがない場合は低レベルアイテムを1つ置き換え）
-     */
-    function spawnCompactForCategory(catId) {
-      const emptyIndices = [];
-      gameState.board.forEach((cell, idx) => {
-        if (cell === null) emptyIndices.push(idx);
-      });
-
-      if (emptyIndices.length > 0) {
-        const targetIdx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
-        gameState.board[targetIdx] = { type: 'compact', category: catId };
-        return targetIdx;
-      }
-
-      let fallbackIdx = -1;
-      let lowestLv = 99;
-      gameState.board.forEach((cell, idx) => {
-        if (cell && cell.type === 'item' && cell.level < lowestLv) {
-          lowestLv = cell.level;
-          fallbackIdx = idx;
-        }
-      });
-
-      if (fallbackIdx !== -1) {
-        gameState.board[fallbackIdx] = { type: 'compact', category: catId };
-        return fallbackIdx;
-      }
-      return -1;
-    }
-
     // ==========================================
-    // 6. 画像＆カスタムSVGフォールバック生成
+    // 6. 画像表示用ヘルパー（仮設定SVGを削除）
     // ==========================================
     function generateCompactSvg(catId) {
       const cat = CATEGORIES[catId] || CATEGORIES.flower;
@@ -1512,61 +1455,29 @@
       `;
     }
 
-    function generateItemFallbackSvg(catId, level) {
-      const cat = CATEGORIES[catId];
-      const bg = cat ? cat.bgColor : '#FFF0F7';
-      const stroke = cat ? cat.badgeColor : '#FF7AA8';
-
-      const key = `${catId}:${level}`;
-      const customSvgs = {
-        'flower:1': `<ellipse cx="26" cy="34" rx="7" ry="10" transform="rotate(-20 26 34)" fill="#d4a373"/><ellipse cx="38" cy="32" rx="6" ry="9" transform="rotate(15 38 32)" fill="#bc8a5f"/>`,
-        'flower:2': `<path d="M32 48 V28" stroke="#52b788" stroke-width="4" stroke-linecap="round"/><path d="M32 32 C20 32 16 20 26 20 C31 20 32 27 32 32 Z" fill="#74c69d"/><path d="M32 30 C44 30 48 18 38 18 C33 18 32 25 32 30 Z" fill="#52b788"/>`,
-        'flower:3': `<path d="M32 34 V52" stroke="#52b788" stroke-width="4"/><circle cx="32" cy="19" r="7" fill="#ff9ebb"/><circle cx="41" cy="25" r="7" fill="#ffb7ce"/><circle cx="38" cy="35" r="7" fill="#ff9ebb"/><circle cx="26" cy="35" r="7" fill="#ffb7ce"/><circle cx="23" cy="25" r="7" fill="#ff9ebb"/><circle cx="32" cy="27" r="6" fill="#ffe66d"/>`,
-        'flower:4': `<ellipse cx="32" cy="34" rx="17" ry="11" fill="none" stroke="#74c69d" stroke-width="4.5"/><circle cx="18" cy="30" r="5" fill="#ffb7ce"/><circle cx="28" cy="23" r="5.5" fill="#ffd166"/><circle cx="39" cy="23" r="5.5" fill="#ff85a2"/><circle cx="47" cy="31" r="5" fill="#c8b6ff"/>`,
-        'flower:5': `<polygon points="24,34 40,34 32,52" fill="#ffd1dc"/><circle cx="26" cy="27" r="7" fill="#ff85a2"/><circle cx="38" cy="27" r="7" fill="#c8b6ff"/><circle cx="32" cy="21" r="7" fill="#ffd166"/>`,
-        'gem:1': `<ellipse cx="32" cy="35" rx="15" ry="11" fill="#b0b8c4" stroke="#7a828e" stroke-width="2"/>`,
-        'gem:2': `<polygon points="22,44 26,22 38,20 44,42" fill="#b388ff" stroke="#7c4dff" stroke-width="2"/><polygon points="28,28 36,26 38,38 26,38" fill="#e0c3fc"/>`,
-        'gem:3': `<polygon points="32,14 48,26 32,50 16,26" fill="#c77dff" stroke="#7b2cbf" stroke-width="2"/>`,
-        'gem:4': `<circle cx="32" cy="36" r="12" fill="none" stroke="#ffd166" stroke-width="4"/><polygon points="32,14 40,21 32,27 24,21" fill="#9b5de5"/>`,
-        'gem:5': `<path d="M16 44 L20 24 L28 34 L32 18 L36 34 L44 24 L48 44 Z" fill="#ffd166" stroke="#9b5de5" stroke-width="2"/>`,
-        'clothes:4': `<path d="M32 32 L18 22 L20 42 Z" fill="#ff85b8"/><path d="M32 32 L46 22 L44 42 Z" fill="#ff85b8"/><circle cx="32" cy="32" r="5" fill="#ff4d94"/>`,
-        'clothes:5': `<path d="M26 16 L38 16 L41 26 L50 48 L14 48 L23 26 Z" fill="#ff85a2" stroke="#f15bb5" stroke-width="2"/>`,
-        'toy:3': `<rect x="29" y="26" width="6" height="24" rx="2" fill="#ffd166"/><rect x="18" y="16" width="28" height="14" rx="5" fill="#ff6b6b"/>`,
-        'toy:4': `<circle cx="22" cy="20" r="6" fill="#d4a373"/><circle cx="42" cy="20" r="6" fill="#d4a373"/><circle cx="32" cy="28" r="11" fill="#e6ccb2"/><ellipse cx="32" cy="44" rx="12" ry="10" fill="#d4a373"/>`,
-        'toy:5': `<circle cx="32" cy="22" r="9" fill="#ffe5d9"/><path d="M20 48 L25 31 L39 31 L44 48 Z" fill="#ffb7ce" stroke="#ff6b6b" stroke-width="2"/>`,
-        'sweets:4': `<path d="M20 44 L24 26 H40 L44 44 Z" fill="#ffe066"/><path d="M24 26 H40 L39 31 H25 Z" fill="#7f4f24"/>`,
-        'sweets:5': `<polygon points="18,44 46,44 46,28 18,34" fill="#ffffff" stroke="#ff85a2" stroke-width="2"/><circle cx="32" cy="24" r="5" fill="#ff4d6d"/>`,
-        'paper:4': `<rect x="20" y="16" width="24" height="32" rx="3" fill="#69c0ff" stroke="#0288d1" stroke-width="2"/><line x1="25" y1="16" x2="25" y2="48" stroke="#ffffff" stroke-width="2"/>`,
-        'paper:5': `<rect x="19" y="15" width="26" height="34" rx="3" fill="#581c87" stroke="#ffd166" stroke-width="2"/><circle cx="32" cy="32" r="6" fill="none" stroke="#ffd166" stroke-width="1.5"/>`
-      };
-
-      const innerShape = customSvgs[key] || `
-        <text x="32" y="40" text-anchor="middle" font-size="25">${cat ? cat.icon : '✨'}</text>
-      `;
-
-      return `
-        <svg viewBox="0 0 64 64" class="w-full h-full">
-          <circle cx="32" cy="32" r="28" fill="${bg}" stroke="${stroke}" stroke-width="1.5" stroke-opacity="0.45"/>
-          ${innerShape}
-        </svg>
-      `;
-    }
-
     function createItemAssetHtml(catId, level) {
-      const cat = CATEGORIES[catId];
-      const item = cat.items[level];
-      const fallbackSvg = generateItemFallbackSvg(catId, level);
+      const item = CATEGORIES[catId].items[level];
       return `
         <div class="w-full h-full flex items-center justify-center relative pointer-events-none">
           <img 
             src="./images/${item.file}" 
             alt="${item.name}" 
             class="w-full h-full object-contain rounded-lg"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            onerror="this.style.display='none';"
           />
-          <div class="w-full h-full items-center justify-center hidden">
-            ${fallbackSvg}
-          </div>
+        </div>
+      `;
+    }
+
+    function createSimpleAssetHtml(filename, _fallbackSvg = '', altText = '') {
+      return `
+        <div class="w-full h-full flex items-center justify-center relative pointer-events-none">
+          <img 
+            src="./images/${filename}" 
+            alt="${altText}" 
+            class="w-full h-full object-contain rounded-lg"
+            onerror="this.style.display='none';"
+          />
         </div>
       `;
     }
@@ -1700,19 +1611,12 @@
         return;
       }
 
-      // 来店条件を満たし、注文可能なアイテムがあるキャラクター一覧
-      let eligibleIds = CHARACTER_ORDER.filter(id => {
-        if (!isCharacterEligibleToVisit(id)) return false;
-        const pool = getAvailableWantsForCharacter(NAMED_CHARACTERS[id]);
-        return pool.length > 0;
-      });
+      // 来店可能なキャラクター一覧を取得
+      let eligibleIds = CHARACTER_ORDER.filter(id => isCharacterEligibleToVisit(id));
 
-      // 2連続で同じキャラクターが出ないように前回のお客さんを除外
+      // 2回連続で同じキャラクターが来店しないように除外
       if (eligibleIds.length > 1 && gameState.lastCustomerId) {
-        const filtered = eligibleIds.filter(id => id !== gameState.lastCustomerId);
-        if (filtered.length > 0) {
-          eligibleIds = filtered;
-        }
+        eligibleIds = eligibleIds.filter(id => id !== gameState.lastCustomerId);
       }
 
       let selectedId = null;
@@ -1721,32 +1625,24 @@
       if (priorityCharId && eligibleIds.includes(priorityCharId)) {
         selectedId = priorityCharId;
       } else {
-        // 激レア（各1%の確率で出現）と通常・レア（通常1.0 : レア0.5の比率）の確率抽選
+        // 激レア・レア・通常の各レアリティ枠内で均等に抽選
         const superRareIds = eligibleIds.filter(id => NAMED_CHARACTERS[id].rarity === 'super_rare');
-        const normalAndRareIds = eligibleIds.filter(id => NAMED_CHARACTERS[id].rarity !== 'super_rare');
+        const rareIds = eligibleIds.filter(id => NAMED_CHARACTERS[id].rarity === 'rare');
+        const normalIds = eligibleIds.filter(id => NAMED_CHARACTERS[id].rarity === 'normal');
 
-        const superRareProbEach = 0.01; // 各キャラ1%
+        const superRareProbEach = 0.01; // 各激レア1%
         const totalSuperRareProb = superRareIds.length * superRareProbEach;
+        const rarePoolProb = rareIds.length > 0 ? 0.20 : 0; // レア枠合計20%（レア内で均等）
         const roll = Math.random();
 
         if (superRareIds.length > 0 && roll < totalSuperRareProb) {
-          const srIndex = Math.floor(roll / superRareProbEach);
-          selectedId = superRareIds[Math.min(srIndex, superRareIds.length - 1)];
-        } else if (normalAndRareIds.length > 0) {
-          const totalWeight = normalAndRareIds.reduce((sum, id) => sum + NAMED_CHARACTERS[id].weight, 0);
-          let wRand = Math.random() * totalWeight;
-          for (const id of normalAndRareIds) {
-            wRand -= NAMED_CHARACTERS[id].weight;
-            if (wRand <= 0) {
-              selectedId = id;
-              break;
-            }
-          }
-          if (!selectedId) {
-            selectedId = normalAndRareIds[normalAndRareIds.length - 1];
-          }
+          selectedId = superRareIds[Math.floor(Math.random() * superRareIds.length)];
+        } else if (rareIds.length > 0 && roll < totalSuperRareProb + rarePoolProb) {
+          selectedId = rareIds[Math.floor(Math.random() * rareIds.length)];
+        } else if (normalIds.length > 0) {
+          selectedId = normalIds[Math.floor(Math.random() * normalIds.length)];
         } else {
-          selectedId = eligibleIds[0];
+          selectedId = eligibleIds[Math.floor(Math.random() * eligibleIds.length)];
         }
       }
 
@@ -2244,6 +2140,7 @@
 
           if (cellData.type === 'compact') {
             const catDef = CATEGORIES[cellData.category || 'flower'];
+            const compactLabelHtml = catDef.compactLabel || catDef.name;
             tile.className = `item-tile generator ${i === animateIdx ? 'anim-pop' : ''}`;
             tile.style.background = `radial-gradient(circle at 30% 30%, #ffffff 10%, ${catDef.bgColor} 55%, ${catDef.compactColor} 100%)`;
             tile.style.border = `2px solid ${catDef.borderColor}`;
@@ -2252,8 +2149,8 @@
               <div class="w-4/5 h-4/5 flex items-center justify-center">
                 ${generateCompactSvg(catDef.id)}
               </div>
-              <span class="absolute -bottom-1 text-white text-[8px] font-black px-1.5 rounded-full shadow-2xs leading-tight" style="background-color: ${catDef.badgeColor}">
-                ${catDef.name}
+              <span class="absolute -bottom-1 text-white text-[8px] font-black px-1.5 py-0.5 rounded-full shadow-2xs leading-none whitespace-nowrap text-center" style="background-color: ${catDef.badgeColor}">
+                ${compactLabelHtml}
               </span>
             `;
           } else if (cellData.type === 'item') {
