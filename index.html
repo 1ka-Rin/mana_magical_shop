@@ -912,93 +912,6 @@
         titles: buildCharacterTitles('ももこ', '意識を背けさせる魔法', { 20: '愛情の欠落' }),
         fallbackSvg: ''
       },
-      meirin: {
-        id: 'meirin',
-        name: 'メイリン',
-        file: 'meirin.png',
-        themeColor: '#FF8EB8',
-        rarity: 'normal',
-        weight: 1.0,
-        unlockCategory: 'chinese', // 食べ物（中華）解放後
-        unlockDesc: '食べ物（中華）カテゴリ解放後',
-        wantMode: 'list',
-        wants: [
-          { cat: 'chinese', level: 1 }, // 餃子
-          { cat: 'chinese', level: 2 }, // ごま団子
-          { cat: 'chinese', level: 3 }, // 肉まん
-          { cat: 'chinese', level: 4 }, // チャーハン
-          { cat: 'chinese', level: 5 }  // ラーメン
-        ],
-        titles: buildCharacterTitles('メイリン', '分裂する魔法', { 20: '記憶の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fff0f7"/>
-            <circle cx="20" cy="28" r="9" fill="#FF8EB8"/><circle cx="60" cy="28" r="9" fill="#FF8EB8"/>
-            <circle cx="20" cy="28" r="5" fill="#ffffff"/><circle cx="60" cy="28" r="5" fill="#ffffff"/>
-            <circle cx="40" cy="44" r="22" fill="#ffe5d9"/>
-            <path d="M18 42 C18 20 62 20 62 42 Q40 30 18 42 Z" fill="#FF8EB8"/>
-            <circle cx="33" cy="43" r="3.2" fill="#5c2b42"/><circle cx="47" cy="43" r="3.2" fill="#5c2b42"/>
-            <circle cx="32" cy="42" r="1.1" fill="#ffffff"/><circle cx="46" cy="42" r="1.1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3.5" ry="2" fill="#ff85a2"/><ellipse cx="52" cy="48" rx="3.5" ry="2" fill="#ff85a2"/>
-            <path d="M35 49 Q40 56 45 49 Z" fill="#ff6b95"/>
-          </svg>`
-      },
-      inaba: {
-        id: 'inaba',
-        name: 'イナバ',
-        file: 'inaba.png',
-        themeColor: '#E62E2D',
-        rarity: 'normal',
-        weight: 1.0,
-        unlockCategory: 'gem',
-        unlockDesc: '宝石カテゴリ解放後',
-        wantMode: 'list',
-        wants: [
-          { cat: 'gem', level: 2 }, // 原石
-          { cat: 'gem', level: 3 }, // 宝石
-          { cat: 'toy', level: 4 }  // テディベア
-        ],
-        titles: buildCharacterTitles('イナバ', '幻術を見せる魔法', { 20: '常識の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fef2f2"/>
-            <path d="M26 24 L20 6 L34 22 Z" fill="#E62E2D"/>
-            <path d="M54 24 L60 6 L46 22 Z" fill="#E62E2D"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 42 C19 20 61 20 61 42 Q40 30 19 42 Z" fill="#E62E2D"/>
-            <circle cx="33" cy="43" r="3" fill="#7f1d1d"/><circle cx="47" cy="43" r="3" fill="#7f1d1d"/>
-            <path d="M36 50 Q40 53 44 50" stroke="#b91c1c" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>`
-      },
-      momoko: {
-        id: 'momoko',
-        name: 'ももこ',
-        file: 'momoko.png',
-        themeColor: '#243B6B',
-        rarity: 'normal',
-        weight: 1.0,
-        unlockCategory: 'clothes', // コーデアイテム解放後
-        unlockDesc: 'コーデアイテムカテゴリ解放後',
-        wantMode: 'list',
-        wants: [
-          { cat: 'gem', level: 4 },     // 指輪
-          { cat: 'gem', level: 5 },     // ティアラ
-          { cat: 'clothes', level: 3 }  // ワンピース
-        ],
-        titles: buildCharacterTitles('ももこ', '意識を背けさせる魔法', { 20: '愛情の欠落' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#eef2ff"/>
-            <path d="M16 45 C16 18 64 18 64 45 L66 68 L14 68 Z" fill="#243B6B"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 40 Q40 22 61 40" fill="#243B6B"/>
-            <circle cx="33" cy="43" r="3" fill="#243B6B"/><circle cx="47" cy="43" r="3" fill="#243B6B"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <ellipse cx="28" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/><ellipse cx="52" cy="48" rx="3" ry="1.8" fill="#ffb5c2"/>
-            <path d="M37 51 Q40 53 43 51" stroke="#c96480" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <path d="M34 22 L40 16 L46 22 Z" fill="#ffd166"/>
-          </svg>`
-      },
       wakana: {
         id: 'wakana',
         name: 'わかな',
@@ -1114,34 +1027,6 @@
         ],
         titles: buildCharacterTitles('星野セイ', '混沌の歌姫', { 6: '星野セイのファン', 10: '星野セイの大ファン' }),
         fallbackSvg: ''
-      },
-      hoshinosei: {
-        id: 'hoshinosei',
-        name: '星野セイ',
-        file: 'hoshinosei.png',
-        themeColor: '#8E2443',
-        rarity: 'rare',
-        weight: 0.5,
-        unlockCategory: 'gem', // 宝石解放後
-        unlockDesc: 'レアなお客さん',
-        wantMode: 'list',
-        wants: [
-          { cat: 'gem', level: 3 },     // 宝石
-          { cat: 'paper', level: 5 },   // 怪しい本
-          { cat: 'chinese', level: 3 }  // 肉まん
-        ],
-        titles: buildCharacterTitles('星野セイ', '混沌の歌姫', { 6: '星野セイのファン', 10: '星野セイの大ファン' }),
-        fallbackSvg: `
-          <svg viewBox="0 0 80 80" class="w-full h-full">
-            <rect width="80" height="80" fill="#fff1f2"/>
-            <path d="M16 45 C16 18 64 18 64 45 L62 68 L18 68 Z" fill="#8E2443"/>
-            <circle cx="40" cy="44" r="21" fill="#ffe5d9"/>
-            <path d="M19 40 Q40 23 61 40" fill="#8E2443"/>
-            <circle cx="33" cy="43" r="3" fill="#ffd166"/><circle cx="47" cy="43" r="3" fill="#ffd166"/>
-            <circle cx="32" cy="42" r="1" fill="#ffffff"/><circle cx="46" cy="42" r="1" fill="#ffffff"/>
-            <path d="M37 51 Q40 53 43 51" stroke="#9f1239" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <polygon points="40,12 42,17 47,17 43,20 44,25 40,22 36,25 37,20 33,17 38,17" fill="#ffd166"/>
-          </svg>`
       },
       crono: {
         id: 'crono',
