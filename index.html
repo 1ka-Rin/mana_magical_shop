@@ -405,17 +405,23 @@
               ✨ 納品: <span id="delivery-count" class="text-[#FF6392]">0</span>件
             </span>
             <div id="next-unlock-pill" class="bg-white/90 px-2 py-0.5 rounded-full border border-[#E6D6FF] text-[10px] font-bold text-[#7A6570] truncate">
-              宝石まであと <span class="text-[#9F7AEA] font-black">10</span>件
+              次解放まであと <span id="next-unlock-remain" class="text-[#9F7AEA] font-black">10</span>件
             </div>
           </div>
         </div>
       </div>
 
-      <button id="open-encyclopedia-btn" class="btn-purple px-3 py-2 rounded-2xl flex items-center gap-1 font-extrabold text-xs sm:text-sm text-[#55434C] shrink-0 relative">
-        <span class="text-base">📖</span>
-        <span>図鑑</span>
-        <span id="encyclopedia-badge" class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#FF6392] border-2 border-white animate-ping"></span>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="open-profile-btn" class="btn-yumekawa px-2.5 py-2 rounded-2xl flex items-center gap-1 font-extrabold text-xs text-[#55434C] shrink-0">
+          <span class="text-sm">🪪</span>
+          <span class="hidden sm:inline">プロフィール</span>
+        </button>
+        <button id="open-encyclopedia-btn" class="btn-purple px-3 py-2 rounded-2xl flex items-center gap-1 font-extrabold text-xs sm:text-sm text-[#55434C] shrink-0 relative">
+          <span class="text-base">📖</span>
+          <span>図鑑</span>
+          <span id="encyclopedia-badge" class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#FF6392] border-2 border-white animate-ping"></span>
+        </button>
+      </div>
     </header>
 
     <!-- メインコンテンツ -->
@@ -511,7 +517,6 @@
     <!-- 図鑑モーダル -->
     <div id="encyclopedia-modal" class="hidden fixed inset-0 z-40 bg-[#55434C]/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
       <div class="bg-white w-full max-w-md max-h-[88dvh] rounded-3xl border-4 border-[#FFD6E8] shadow-2xl flex flex-col overflow-hidden anim-pop">
-        <!-- モーダルヘッダー -->
         <div class="yumekawa-header px-4 py-3 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2">
             <span class="text-xl">📖</span>
@@ -522,16 +527,19 @@
           </button>
         </div>
 
-        <!-- 3タブナビゲーション -->
-        <div class="grid grid-cols-3 gap-1.5 p-2.5 bg-[#FFF9FC] border-b border-[#E6D6FF] shrink-0">
-          <button class="tab-btn active py-2 px-1 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-[#FFB8D6] text-white shadow-2xs" data-tab="items">
-            🌸 商品図鑑
+        <!-- 4タブナビゲーション -->
+        <div class="grid grid-cols-4 gap-1 p-2 bg-[#FFF9FC] border-b border-[#E6D6FF] shrink-0">
+          <button class="tab-btn active py-2 px-0.5 rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all bg-[#FFB8D6] text-white shadow-2xs" data-tab="items">
+            🌸 商品
           </button>
-          <button class="tab-btn py-2 px-1 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]" data-tab="characters">
+          <button class="tab-btn py-2 px-0.5 rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]" data-tab="characters">
             🎀 お客さん
           </button>
-          <button class="tab-btn py-2 px-1 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]" data-tab="favorites">
-            💝 お気に入り品
+          <button class="tab-btn py-2 px-0.5 rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]" data-tab="favorites">
+            💝 お気に入り
+          </button>
+          <button class="tab-btn py-2 px-0.5 rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]" data-tab="titles">
+            🏅 称号
           </button>
         </div>
 
@@ -550,24 +558,16 @@
       </div>
     </div>
 
-    <!-- 新カテゴリ＆新キャラクター解放演出モーダル -->
+    <!-- 新カテゴリ＆新キャラ解放モーダル -->
     <div id="unlock-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-[#FFB8D6] p-5 text-center shadow-2xl anim-pop relative overflow-hidden">
-        <div class="sunburst-bg absolute inset-0 opacity-65 pointer-events-none"></div>
-        
+        <div class="sunburst-bg absolute inset-0 opacity-60 pointer-events-none"></div>
         <div class="relative z-10">
-          <div class="inline-block bg-gradient-to-r from-[#FF7AA8] to-[#9F7AEA] text-white text-[11px] font-black px-3 py-1 rounded-full tracking-wider shadow-2xs mb-2">
+          <div class="inline-block bg-gradient-to-r from-[#FF7AA8] to-[#9F7AEA] text-white text-[11px] font-black px-3 py-1 rounded-full tracking-wider shadow-xs mb-2">
             ✨ NEW UNLOCKED! ✨
           </div>
-          
-          <h3 id="unlock-modal-title" class="text-lg sm:text-xl font-black text-[#55434C]">
-            新しいカテゴリが解放！
-          </h3>
-
-          <div id="unlock-modal-body" class="mt-3 space-y-2.5 max-h-[54dvh] overflow-y-auto px-1">
-            <!-- JSで解放情報を挿入 -->
-          </div>
-
+          <h3 id="unlock-modal-title" class="text-lg sm:text-xl font-black text-[#55434C]">新しいカテゴリが解放！</h3>
+          <div id="unlock-modal-body" class="mt-3 space-y-2.5 max-h-[52dvh] overflow-y-auto px-1"></div>
           <button id="close-unlock-btn" class="btn-yumekawa w-full mt-4 py-2.5 rounded-2xl font-black text-[#55434C] text-sm">
             お店に戻る ✨
           </button>
@@ -575,29 +575,81 @@
       </div>
     </div>
 
-    <!-- 親愛度アップ＆称号獲得お祝いポップアップ -->
+    <!-- 親愛度アップ＆称号獲得モーダル -->
     <div id="reward-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/55 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="bg-gradient-to-b from-white via-[#FFF5FA] to-[#F5EFFF] w-full max-w-sm rounded-3xl border-4 border-[#FFB8D6] p-6 text-center shadow-2xl anim-pop relative overflow-hidden">
         <div class="text-3xl mb-1">🎉✨💖✨🎉</div>
-        <h3 class="text-lg font-black text-[#FF6392] tracking-wide">新しい称号を獲得！</h3>
-        
-        <div id="reward-char-icon" class="w-20 h-20 mx-auto my-3 rounded-full p-1.5 shadow-md bg-[#FFD6E8]">
-          <!-- キャラアイコン -->
-        </div>
-        
+        <h3 class="text-lg font-black text-[#FF6392] tracking-wide">称号を獲得しました！</h3>
+        <div id="reward-char-icon" class="w-20 h-20 mx-auto my-3 rounded-full p-1.5 shadow-md bg-[#FFD6E8]"></div>
         <p id="reward-char-name" class="text-base font-extrabold text-[#55434C]"></p>
         <p id="reward-level-text" class="text-sm font-bold text-[#88747E] mt-0.5"></p>
-        
         <div class="mt-4 bg-white/95 rounded-2xl p-3 border-2 border-dashed border-[#D3B8FF]">
-          <span class="text-[11px] font-bold text-[#9F7AEA] block mb-1.5">獲得した称号</span>
-          <div id="reward-title-badge" class="inline-block px-4 py-1.5 rounded-full text-sm sm:text-base font-black shadow-xs">
-            「称号名」
-          </div>
+          <span class="text-[11px] font-bold text-[#9F7AEA] block mb-1">獲得した称号</span>
+          <span id="reward-title-badge" class="inline-block px-4 py-1.5 rounded-full text-sm sm:text-base font-black">「称号名」</span>
         </div>
-
         <button id="close-reward-btn" class="btn-yumekawa w-full mt-5 py-2.5 rounded-2xl font-black text-[#55434C] text-sm">
           やったね！閉じる ✨
         </button>
+      </div>
+    </div>
+
+    <!-- プロフィールモーダル -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-40 bg-[#55434C]/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white w-full max-w-md max-h-[90dvh] rounded-3xl border-4 border-[#FFB8D6] shadow-2xl flex flex-col overflow-hidden anim-pop">
+        <div class="yumekawa-header px-4 py-3 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🪪</span>
+            <h2 class="text-lg font-black text-[#55434C]">プロフィール</h2>
+          </div>
+          <button id="close-profile-btn" class="w-8 h-8 rounded-full bg-white border-2 border-[#FFB8D6] flex items-center justify-center font-black text-[#FF6392] hover:bg-[#FFF0F6]">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- プレビューカード -->
+          <div id="profile-card-preview" class="p-4 rounded-3xl border-2 border-[#FFD6E8] bg-gradient-to-br from-[#FFF0F7] via-white to-[#F3EBFF] shadow-sm text-center">
+            <div class="flex items-center gap-3.5 text-left">
+              <div id="preview-avatar-ring" class="w-16 h-16 rounded-full p-1 shrink-0 shadow-xs bg-[#FFD6E8]">
+                <div id="preview-avatar-inner" class="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center"></div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[10px] font-bold text-[#9F7AEA]">マナの魔法雑貨店 プレイヤー</p>
+                <h3 id="preview-player-name" class="text-lg font-black text-[#55434C] truncate">マナの魔法使い</h3>
+                <p class="text-[10px] font-bold text-[#88747E]">累計納品: <span id="preview-deliveries" class="text-[#FF6392] font-black">0</span>件</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-col gap-1.5" id="preview-titles-area"></div>
+          </div>
+
+          <!-- 編集フォーム -->
+          <div class="space-y-3 bg-[#FFF9FC] p-3.5 rounded-2xl border border-[#E6D6FF]">
+            <div>
+              <label class="block text-xs font-extrabold text-[#55434C] mb-1">プレイヤー名</label>
+              <input id="profile-name-input" type="text" maxlength="16" placeholder="おなまえを入力" class="w-full px-3 py-2 rounded-xl border-2 border-[#FFD6E8] text-xs font-bold text-[#55434C] focus:outline-none focus:border-[#FF7AA8]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-[#55434C] mb-1">お気に入りお客さんのアイコン</label>
+              <select id="profile-icon-select" class="w-full px-3 py-2 rounded-xl border-2 border-[#E6D6FF] text-xs font-bold text-[#55434C] bg-white focus:outline-none focus:border-[#9F7AEA]"></select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-[#55434C] mb-1">称号 1</label>
+              <select id="profile-title1-select" class="w-full px-3 py-2 rounded-xl border-2 border-[#E6D6FF] text-xs font-bold text-[#55434C] bg-white focus:outline-none focus:border-[#9F7AEA]"></select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-[#55434C] mb-1">称号 2</label>
+              <select id="profile-title2-select" class="w-full px-3 py-2 rounded-xl border-2 border-[#E6D6FF] text-xs font-bold text-[#55434C] bg-white focus:outline-none focus:border-[#9F7AEA]"></select>
+            </div>
+          </div>
+
+          <button id="save-profile-image-btn" class="btn-yumekawa w-full py-2.5 rounded-2xl font-black text-[#55434C] text-sm flex items-center justify-center gap-1.5">
+            <span>📸</span>
+            <span>プロフィールを画像として保存</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -809,8 +861,11 @@
     // 指定された並び順（上から）
     const CHARACTER_ORDER = [
       'yuki', 'azusa', 'meirin', 'inaba', 'momoko', 'wakana', 'chisato',
-      'kokone', 'yuuhi', 'missme', 'hoshinosei', 'crono', 'yamino',
-      'ichika', 'asuka', 'tokiha', 'iris'
+      'kokone', 'yuuhi', 'missme',
+      'yura', 'sorami', 'riri', 'anna',
+      'hoshinosei', 'crono', 'yamino',
+      'kei', 'miko', 'cyan', 'haduki', 'nozomu',
+      'ichika', 'asuka', 'tokiha', 'iris', 'mana'
     ];
 
     const NAMED_CHARACTERS = {
@@ -1009,6 +1064,80 @@
         titles: buildCharacterTitles('ミスミー', '答えさせる魔法', { 20: '選択の欠落' }),
         fallbackSvg: ''
       },
+      yura: {
+        id: 'yura',
+        name: 'ゆら',
+        file: 'yura.png',
+        themeColor: '#C59BFF',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'paper',
+        unlockAllCategories: true,
+        unlockDesc: '全カテゴリ解放後',
+        wantMode: 'list',
+        wants: [
+          { cat: 'flower', level: 4 },  // 花冠
+          { cat: 'gem', level: 1 },     // 石
+          { cat: 'clothes', level: 4 }, // 腕時計
+          { cat: 'toy', level: 1 }      // パズル
+        ],
+        titles: buildCharacterTitles('ゆら', '取り消す魔法', { 20: '勇気の渇望' }),
+        fallbackSvg: ''
+      },
+      sorami: {
+        id: 'sorami',
+        name: 'そらみ',
+        file: 'sorami.png',
+        themeColor: '#6EC6FF',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'paper',
+        unlockAllCategories: true,
+        unlockDesc: '全カテゴリ解放後',
+        wantMode: 'list',
+        wants: [
+          { cat: 'sweets', level: 2 },  // クッキー
+          { cat: 'sweets', level: 3 },  // チョコレート
+          { cat: 'sweets', level: 4 },  // プリン
+          { cat: 'chinese', level: 3 }, // 肉まん
+          { cat: 'clothes', level: 2 }  // リボンの髪飾り
+        ],
+        titles: buildCharacterTitles('そらみ', '収納する魔法', { 20: '情熱の渇望' }),
+        fallbackSvg: ''
+      },
+      riri: {
+        id: 'riri',
+        name: 'リリ',
+        file: 'riri.png',
+        themeColor: '#FF56A3',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'paper',
+        unlockAllCategories: true,
+        unlockDesc: '全カテゴリ解放後',
+        wantMode: 'all_unlocked',
+        titles: buildCharacterTitles('リリ', '思考を読み取る魔法', { 20: '友情の渇望' }),
+        fallbackSvg: ''
+      },
+      anna: {
+        id: 'anna',
+        name: 'アンナ',
+        file: 'annna.png',
+        themeColor: '#FFF0A8',
+        rarity: 'normal',
+        weight: 1.0,
+        unlockCategory: 'paper',
+        unlockAllCategories: true,
+        unlockDesc: '全カテゴリ解放後',
+        wantMode: 'list',
+        wants: [
+          { cat: 'gem', level: 5 }, // ティアラ
+          { cat: 'gem', level: 3 }, // 宝石
+          { cat: 'toy', level: 4 }  // うさぎのぬいぐるみ
+        ],
+        titles: buildCharacterTitles('アンナ', '可愛いものに変える魔法', { 20: '希望の渇望' }),
+        fallbackSvg: ''
+      },
       hoshinosei: {
         id: 'hoshinosei',
         name: '星野セイ',
@@ -1065,6 +1194,107 @@
           { cat: 'paper', level: 5 }  // 怪しい本
         ],
         titles: buildCharacterTitles('やみの', '闇の医者', { 6: 'やみのの患者', 10: 'やみのの被検体' }),
+        fallbackSvg: ''
+      },
+      kei: {
+        id: 'kei',
+        name: 'けい',
+        file: 'kei.png',
+        themeColor: '#D4F0FF',
+        rarity: 'rare',
+        weight: 0.5,
+        unlockCategory: 'gem',
+        unlockDesc: 'レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'paper', level: 2 },   // ノート
+          { cat: 'flower', level: 3 },  // 花
+          { cat: 'gem', level: 2 },     // 原石
+          { cat: 'sweets', level: 5 },  // ショートケーキ
+          { cat: 'clothes', level: 3 }  // ワンピース
+        ],
+        titles: buildCharacterTitles('けい', 'メロディー奏でるアイドル'),
+        fallbackSvg: ''
+      },
+      miko: {
+        id: 'miko',
+        name: 'みこ',
+        file: 'miko.png',
+        themeColor: '#DE3163',
+        rarity: 'rare',
+        weight: 0.5,
+        unlockCategory: 'gem',
+        unlockDesc: 'レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'flower', level: 3 },  // 花
+          { cat: 'gem', level: 2 },     // 原石
+          { cat: 'clothes', level: 2 }, // リボンの髪飾り
+          { cat: 'clothes', level: 3 }, // ワンピース
+          { cat: 'paper', level: 2 }    // ノート
+        ],
+        titles: buildCharacterTitles('みこ', 'まんまるなさくらんぼのアイドル'),
+        fallbackSvg: ''
+      },
+      cyan: {
+        id: 'cyan',
+        name: 'Cyan',
+        file: 'cyan.png',
+        themeColor: '#00A1D1',
+        rarity: 'rare',
+        weight: 0.5,
+        unlockCategory: 'gem',
+        unlockDesc: 'レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'chinese', level: 5 }, // ラーメン
+          { cat: 'chinese', level: 4 }, // チャーハン
+          { cat: 'paper', level: 4 },   // 本
+          { cat: 'sweets', level: 1 },  // キャンディ
+          { cat: 'clothes', level: 4 }, // 腕時計
+          { cat: 'gem', level: 2 }      // 原石
+        ],
+        titles: buildCharacterTitles('Cyan', 'イツワリノウタヒメ'),
+        fallbackSvg: ''
+      },
+      haduki: {
+        id: 'haduki',
+        name: 'ハヅキ',
+        file: 'haduki.png',
+        themeColor: '#D02637',
+        rarity: 'rare',
+        weight: 0.5,
+        unlockCategory: 'gem',
+        unlockDesc: 'レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'gem', level: 2 },     // 原石
+          { cat: 'toy', level: 3 },     // ピコピコハンマー
+          { cat: 'chinese', level: 1 }, // 餃子
+          { cat: 'chinese', level: 5 }, // ラーメン
+          { cat: 'clothes', level: 1 }  // Tシャツ
+        ],
+        titles: buildCharacterTitles('ハヅキ', '酔生夢死のMarionette'),
+        fallbackSvg: ''
+      },
+      nozomu: {
+        id: 'nozomu',
+        name: 'のぞむ',
+        file: 'hinowa.png',
+        themeColor: '#FFFFFF',
+        rarity: 'rare',
+        weight: 0.5,
+        unlockCategory: 'gem',
+        unlockDesc: 'レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'chinese', level: 5 }, // ラーメン
+          { cat: 'chinese', level: 4 }, // チャーハン
+          { cat: 'paper', level: 5 },   // 怪しい本
+          { cat: 'paper', level: 3 },   // カッター
+          { cat: 'sweets', level: 2 }   // クッキー
+        ],
+        titles: buildCharacterTitles('のぞむ', '魂の守護者'),
         fallbackSvg: ''
       },
       ichika: {
@@ -1145,12 +1375,104 @@
         ],
         titles: buildCharacterTitles('いりす', '虹に憧れる電脳少女'),
         fallbackSvg: ''
+      },
+      mana: {
+        id: 'mana',
+        name: 'マナ',
+        file: 'mana.png',
+        themeColor: '#FFF5F8',
+        rarity: 'super_rare',
+        weight: 0.01,
+        unlockCategory: 'paper',
+        unlockAllCategories: true,
+        unlockDesc: '激レアなお客さん',
+        wantMode: 'list',
+        wants: [
+          { cat: 'flower', level: 4 },  // 花冠
+          { cat: 'gem', level: 5 },     // ティアラ
+          { cat: 'clothes', level: 5 }, // ドレス
+          { cat: 'toy', level: 5 },     // フランス人形
+          { cat: 'sweets', level: 5 }   // ショートケーキ
+        ],
+        titles: buildCharacterTitles('マナ', '可愛いものを作る魔法', { 20: '真実の欠落' }),
+        fallbackSvg: ''
       }
     };
+
+    const SPECIAL_ALL_CLEAR_TITLE = {
+      id: 'special_thanks_all',
+      title: 'たくさん遊んでくれてありがとう！',
+      desc: 'Ver.1の称号をコンプリート',
+      normalReqIds: ['yuki', 'azusa', 'meirin', 'inaba', 'momoko', 'wakana', 'chisato', 'kokone', 'yuuhi', 'missme'],
+      rareReqIds: ['hoshinosei', 'crono', 'yamino', 'ichika', 'asuka', 'tokiha', 'iris']
+    };
+
+    const EXTRA_TITLES = [
+      { id: 'del_1', title: 'かけだし店長', desc: '納品1回達成', check: () => gameState.totalDeliveries >= 1 },
+      { id: 'del_100', title: '町で話題の雑貨屋さん', desc: '納品100回達成', check: () => gameState.totalDeliveries >= 100 },
+      { id: 'del_500', title: '最近流行りの雑貨屋さん', desc: '納品500回達成', check: () => gameState.totalDeliveries >= 500 },
+      { id: 'del_1000', title: '世界に轟く雑貨屋さん', desc: '納品1000回達成', check: () => gameState.totalDeliveries >= 1000 },
+      { id: 'del_2000', title: 'ワーカホリック', desc: '納品2000回達成', check: () => gameState.totalDeliveries >= 2000 },
+      {
+        id: 'group_mirai',
+        title: 'ミライユメイカー',
+        desc: '「自己の欠落」「尊厳の欠落」「記憶の欠落」「常識の欠落」「愛情の欠落」「日常の欠落」「未来の欠落」「生命の欠落」「正銘の欠落」「選択の欠落」をすべて取得',
+        check: () => ['yuki', 'azusa', 'meirin', 'inaba', 'momoko', 'wakana', 'chisato', 'kokone', 'yuuhi', 'missme'].every(id => (gameState.characters[id]?.clearCount || 0) >= 20)
+      },
+      {
+        id: 'group_nonono',
+        title: 'ののの組',
+        desc: '「混沌の歌姫」「破壊の魔女」「闇の医者」をすべて取得',
+        check: () => ['hoshinosei', 'crono', 'yamino'].every(id => (gameState.characters[id]?.clearCount || 0) >= 15)
+      },
+      {
+        id: 'group_s2',
+        title: '魔法少女（二期）',
+        desc: '「勇気の渇望」「情熱の渇望」「友情の渇望」「希望の渇望」をすべて取得',
+        check: () => ['yura', 'sorami', 'riri', 'anna'].every(id => (gameState.characters[id]?.clearCount || 0) >= 20)
+      },
+      {
+        id: 'group_melody',
+        title: 'MelodyCircle',
+        desc: '「メロディー奏でるアイドル」「まんまるなさくらんぼのアイドル」を取得',
+        check: () => ['kei', 'miko'].every(id => (gameState.characters[id]?.clearCount || 0) >= 15)
+      },
+      {
+        id: 'group_luminous',
+        title: 'LuminousSkyLine',
+        desc: '「イツワリノウタヒメ」「笑顔を咲かせる陽だまりの少女」「夜に生きる吸血鬼の少女」を取得',
+        check: () => ['cyan', 'asuka', 'tokiha'].every(id => (gameState.characters[id]?.clearCount || 0) >= 15)
+      },
+      {
+        id: 'meet_super_rare',
+        title: '激レアとの邂逅',
+        desc: '激レアお客さんと1回以上出会う',
+        check: () => ['ichika', 'asuka', 'tokiha', 'iris', 'mana'].some(id => (gameState.characters[id]?.clearCount || 0) >= 1 || gameState.lastCustomerId === id)
+      },
+      {
+        id: 'group_karin',
+        title: '原初のかりんガールズ',
+        desc: '壱歌、あすか、トキハ、いりすの15回称号をすべて取得',
+        check: () => ['ichika', 'asuka', 'tokiha', 'iris'].every(id => (gameState.characters[id]?.clearCount || 0) >= 15)
+      }
+    ];
 
     // ==========================================
     // 3. ゲーム状態管理
     // ==========================================
+    function createDefaultCharactersProgress() {
+      const progress = {};
+      CHARACTER_ORDER.forEach(charId => {
+        const charDef = NAMED_CHARACTERS[charId];
+        progress[charId] = {
+          met: charDef.unlockCategory === 'flower' && charDef.rarity === 'normal',
+          clearCount: 0,
+          unlockedWants: []
+        };
+      });
+      return progress;
+    }
+
     let gameState = {
       board: Array(BOARD_SIZE * BOARD_SIZE).fill(null),
       currentCustomer: null,
@@ -1158,7 +1480,13 @@
       totalDeliveries: 0,
       unlockedCategories: ['flower'],
       discoveredItems: ['flower:1'],
-      characters: {},
+      characters: createDefaultCharactersProgress(),
+      profile: {
+        name: 'マナの魔法使い',
+        iconCharId: 'yuki',
+        title1: '',
+        title2: ''
+      },
       soundEnabled: true
     };
 
@@ -1172,19 +1500,6 @@
       startY: 0,
       hasMoved: false
     };
-
-    function createDefaultCharactersProgress() {
-      const progress = {};
-      CHARACTER_ORDER.forEach(charId => {
-        const charDef = NAMED_CHARACTERS[charId];
-        progress[charId] = {
-          met: charDef.rarity === 'normal' && charDef.unlockCategory === 'flower',
-          clearCount: 0,
-          unlockedWants: []
-        };
-      });
-      return progress;
-    }
 
     // ==========================================
     // 4. サウンドエフェクト (Tone.js)
@@ -1275,6 +1590,13 @@
               ? parsed.discoveredItems
               : ['flower:1'],
             characters: mergedChars,
+            profile: {
+              name: 'マナの魔法使い',
+              iconCharId: 'yuki',
+              title1: '',
+              title2: '',
+              ...(parsed.profile || {})
+            },
             soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true
           };
 
@@ -1313,6 +1635,12 @@
         unlockedCategories: ['flower'],
         discoveredItems: ['flower:1'],
         characters: createDefaultCharactersProgress(),
+        profile: {
+          name: 'マナの魔法使い',
+          iconCharId: 'yuki',
+          title1: '',
+          title2: ''
+        },
         soundEnabled: gameState.soundEnabled
       };
       gameState.board[0] = { type: 'compact', category: 'flower' };
@@ -1375,11 +1703,60 @@
      */
     function isCharacterEligibleToVisit(charId) {
       const charDef = NAMED_CHARACTERS[charId];
-      if (charDef.rarity === 'super_rare') {
-        // 激レアは全カテゴリ解放後に出現
+      if (charDef.rarity === 'super_rare' || charDef.unlockAllCategories) {
         return CATEGORY_ORDER.every(catId => gameState.unlockedCategories.includes(catId));
       }
       return gameState.unlockedCategories.includes(charDef.unlockCategory);
+    }
+
+    function isSpecialAllClearTitleUnlocked() {
+      const normalOk = SPECIAL_ALL_CLEAR_TITLE.normalReqIds.every(
+        id => (gameState.characters[id]?.clearCount || 0) >= 20
+      );
+      const rareOk = SPECIAL_ALL_CLEAR_TITLE.rareReqIds.every(
+        id => (gameState.characters[id]?.clearCount || 0) >= 15
+      );
+      return normalOk && rareOk;
+    }
+
+    function getUnlockedTitlesList() {
+      const list = [];
+      if (isSpecialAllClearTitleUnlocked()) {
+        list.push({
+          key: SPECIAL_ALL_CLEAR_TITLE.id,
+          label: `👑 ${SPECIAL_ALL_CLEAR_TITLE.title}`,
+          title: SPECIAL_ALL_CLEAR_TITLE.title,
+          color: '#FFB8D6',
+          isRainbow: true
+        });
+      }
+      EXTRA_TITLES.forEach(et => {
+        if (et.check()) {
+          list.push({
+            key: et.id,
+            label: `✨ ${et.title}`,
+            title: et.title,
+            color: '#D3B8FF',
+            isRainbow: false
+          });
+        }
+      });
+      CHARACTER_ORDER.forEach(charId => {
+        const charDef = NAMED_CHARACTERS[charId];
+        const count = gameState.characters[charId]?.clearCount || 0;
+        charDef.titles.forEach(t => {
+          if (count >= t.count) {
+            list.push({
+              key: `${charId}:${t.count}`,
+              label: `${charDef.name}：${t.title}`,
+              title: t.title,
+              charDef,
+              count: t.count
+            });
+          }
+        });
+      });
+      return list;
     }
 
     /**
@@ -1596,8 +1973,6 @@
           title: achievedTitle.title
         };
         markNewEncyclopedia();
-      } else {
-        showToast(`💖 ${charDef.name}に「${itemInfo.name}」を納品！(累計: ${charProgress.clearCount}回)`);
       }
 
       // 新カテゴリ＆新キャラクター解放チェック
@@ -1776,7 +2151,20 @@
       const boardGrid = document.getElementById('board-grid');
       const trashZone = document.getElementById('trash-drop-zone');
 
+      const cleanupDrag = () => {
+        document.querySelectorAll('.drag-ghost').forEach(el => el.remove());
+        dragState.ghostEl = null;
+        document.querySelectorAll('.board-cell').forEach(el => {
+          el.classList.remove('drag-over', 'merge-hint');
+        });
+        trashZone.classList.remove('drag-over-trash');
+        dragState.isDragging = false;
+        dragState.sourceIndex = null;
+        dragState.hasMoved = false;
+      };
+
       boardGrid.addEventListener('pointerdown', (e) => {
+        cleanupDrag();
         const tile = e.target.closest('.item-tile');
         if (!tile) return;
 
@@ -1840,24 +2228,16 @@
       });
 
       window.addEventListener('pointerup', (e) => {
-        if (!dragState.isDragging) return;
+        if (!dragState.isDragging) {
+          cleanupDrag();
+          return;
+        }
 
         const sourceIdx = dragState.sourceIndex;
         const wasMoved = dragState.hasMoved;
         const sourceData = gameState.board[sourceIdx];
 
-        if (dragState.ghostEl) {
-          dragState.ghostEl.remove();
-          dragState.ghostEl = null;
-        }
-        document.querySelectorAll('.board-cell').forEach(el => {
-          el.classList.remove('drag-over', 'merge-hint');
-        });
-        trashZone.classList.remove('drag-over-trash');
-
-        dragState.isDragging = false;
-        dragState.sourceIndex = null;
-        dragState.hasMoved = false;
+        cleanupDrag();
 
         // タップ操作（移動距離小）かつコンパクトの場合 -> アイテム生成
         if (!wasMoved && sourceData && sourceData.type === 'compact') {
@@ -1884,6 +2264,11 @@
           }
         }
 
+        renderBoard();
+      });
+
+      window.addEventListener('pointercancel', () => {
+        cleanupDrag();
         renderBoard();
       });
     }
@@ -2082,9 +2467,9 @@
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
-          btn.className = 'tab-btn active py-2 px-1 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-[#FFB8D6] text-white shadow-2xs';
+          btn.className = 'tab-btn active py-2 px-0.5 rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all bg-[#FFB8D6] text-white shadow-2xs';
         } else {
-          btn.className = 'tab-btn py-2 px-1 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]';
+          btn.className = 'tab-btn py-2 px-0.5 rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all bg-white text-[#88747E] border border-[#E6D6FF]';
         }
       });
 
@@ -2094,6 +2479,8 @@
         renderCharactersTab(contentEl);
       } else if (tabName === 'favorites') {
         renderFavoritesTab(contentEl);
+      } else if (tabName === 'titles') {
+        renderTitlesTab(contentEl);
       }
     }
 
@@ -2201,28 +2588,6 @@
                 ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FFE066] text-[#55434C]">🌟 レア</span>'
                 : '';
 
-          const titlesHtml = charDef.titles.map(t => {
-            const hasTitle = progress.clearCount >= t.count;
-            if (!hasTitle) {
-              return `
-                <div class="flex items-center justify-between text-xs px-3 py-1.5 rounded-xl bg-[#F8F6FA] text-[#B39EB5] border border-dashed border-[#E6D6FF]">
-                  <span class="font-extrabold">🔒 ？？？</span>
-                  <span class="text-[10px] font-bold">達成: ${t.count}回</span>
-                </div>
-              `;
-            }
-
-            const appearance = getTitleBadgeAppearance(charDef, t.count);
-            const iconSymbol = (t.count === 15 || t.count === 20) ? '🌈' : (t.count === 10 ? '👑' : '🏅');
-
-            return `
-              <div class="flex items-center justify-between text-xs px-3 py-1.5 rounded-xl ${appearance.className}" style="${appearance.styleAttr}">
-                <span class="font-black tracking-wide">${iconSymbol} ${t.title}</span>
-                <span class="text-[10px] font-extrabold opacity-90 shrink-0 ml-2">達成: ${t.count}回</span>
-              </div>
-            `;
-          }).join('');
-
           card.innerHTML = `
             <div class="flex items-center gap-3">
               <div class="w-16 h-16 rounded-full p-1 shrink-0 shadow-xs" style="background-color: ${charDef.themeColor}">
@@ -2238,18 +2603,136 @@
                     ♥ 親愛Lv.${affinityLv}
                   </span>
                 </div>
+                <p class="text-[11px] font-bold text-[#7A6570] mt-1">累計納品回数: <span class="text-[#FF6392]">${progress.clearCount}回</span></p>
               </div>
             </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+    }
 
-            <div class="mt-3 pt-2.5 border-t border-dashed border-[#E6D6FF]">
-              <div class="flex items-center justify-between text-[11px] font-extrabold text-[#7A6570] mb-1.5">
-                <span>累計納品回数: <span class="text-[#FF6392]">${progress.clearCount}回</span></span>
-                <span>${nextGoalText}</span>
+    // タブ4: 称号一覧
+    function renderTitlesTab(container) {
+      const specialUnlocked = isSpecialAllClearTitleUnlocked();
+      const getExtraTitleStyle = (id) => {
+        switch (id) {
+          case 'del_100':
+            return { className: 'title-badge-silver', styleAttr: '' };
+          case 'del_500':
+            return { className: 'title-badge-gold', styleAttr: '' };
+          case 'del_1000':
+          case 'group_mirai':
+          case 'meet_super_rare':
+            return { className: 'title-badge-rainbow', styleAttr: '' };
+          case 'del_2000':
+            return { className: 'text-white border border-[#33333D]', styleAttr: 'background: #1A1A1E;' };
+          case 'group_nonono':
+            return { className: 'text-white border border-white/60', styleAttr: 'background: linear-gradient(90deg, #8E2443, #111114, #5B2C83);' };
+          case 'group_s2':
+            return { className: 'text-[#3D2442] border border-white/80', styleAttr: 'background: linear-gradient(90deg, #C59BFF, #6EC6FF, #FF56A3, #FFF0A8);' };
+          case 'group_melody':
+            return { className: 'text-[#3D2442] border border-white/80', styleAttr: 'background: linear-gradient(90deg, #70D6FF, #FF8EB8);' };
+          case 'group_luminous':
+            return { className: 'text-white border border-white/60', styleAttr: 'background: linear-gradient(90deg, #FF9642, #3B82F6, #E62E2D);' };
+          case 'group_karin':
+            return { className: 'text-white border border-white/60', styleAttr: 'background: linear-gradient(90deg, #FFAE34, #E62E2D, #FF56A3, #1A1A1E);' };
+          default:
+            return { className: 'bg-[#FFF5FA] border border-[#FFB8D6] text-[#55434C]', styleAttr: '' };
+        }
+      };
+
+      const specialAndExtraCard = document.createElement('div');
+      specialAndExtraCard.className = 'p-3.5 rounded-3xl border-2 border-[#FF7AA8] bg-white shadow-2xs space-y-2';
+      specialAndExtraCard.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-black text-[#FF6392]">👑 特別・実績称号</span>
+          <span class="text-[10px] font-bold text-[#88747E]">全${EXTRA_TITLES.length + (specialUnlocked ? 1 : 0)}種</span>
+        </div>
+        <div class="space-y-1.5">
+          ${EXTRA_TITLES.map(et => {
+            const ok = et.check();
+            const hideCondIds = ['group_mirai', 'group_nonono', 'group_s2', 'group_melody', 'group_luminous', 'group_karin'];
+            const showDesc = !hideCondIds.includes(et.id) || ok;
+            const style = ok ? getExtraTitleStyle(et.id) : { className: 'bg-[#F8F6FA] text-[#B39EB5] border border-dashed border-[#E6D6FF]', styleAttr: '' };
+            return `
+              <div class="space-y-0.5">
+                <div class="flex items-center justify-between text-xs px-3 py-1.5 rounded-xl ${style.className}" style="${style.styleAttr}">
+                  <span class="font-black">${ok ? `🏅 ${et.title}` : '🔒 ？？？'}</span>
+                  <span class="text-[9px] font-bold">${ok ? '獲得済み' : '未達成'}</span>
+                </div>
+                ${showDesc ? `<p class="text-[9px] font-bold text-[#88747E] px-2">条件：${et.desc}</p>` : ''}
               </div>
-              <div class="space-y-1.5">
-                ${titlesHtml}
-              </div>
+            `;
+          }).join('')}
+        </div>
+        ${specialUnlocked ? `
+          <div class="p-2.5 rounded-2xl bg-[#FFF5FA] border border-[#FFB8D6] mt-2">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-[#88747E]">獲得済み！</span>
             </div>
+            <div class="px-3 py-1.5 rounded-xl text-xs font-black text-center title-badge-rainbow">
+              🌈 ${SPECIAL_ALL_CLEAR_TITLE.title}
+            </div>
+            <p class="text-[10px] font-bold text-[#88747E] mt-1 leading-snug">
+              条件：${SPECIAL_ALL_CLEAR_TITLE.desc}
+            </p>
+          </div>
+        ` : ''}
+      `;
+      container.appendChild(specialAndExtraCard);
+
+      CHARACTER_ORDER.forEach(charId => {
+        const charDef = NAMED_CHARACTERS[charId];
+        const progress = gameState.characters[charId];
+        const revealed = isCharacterRevealedInEncyclopedia(charId);
+
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-3xl border-2 bg-white shadow-2xs';
+        card.style.borderColor = revealed ? charDef.themeColor : '#E6D6FF';
+
+        if (!revealed) {
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-black text-[#9F7AEA]">🔒 ？？？</span>
+              <span class="text-[10px] font-bold text-[#88747E]">${charDef.unlockDesc}</span>
+            </div>
+          `;
+        } else {
+          const nextTitleObj = charDef.titles.find(t => progress.clearCount < t.count);
+          const nextGoalText = nextTitleObj
+            ? `次まであと ${nextTitleObj.count - progress.clearCount} 回`
+            : 'コンプリート！✨';
+
+          const titlesHtml = charDef.titles.map(t => {
+            const hasTitle = progress.clearCount >= t.count;
+            if (!hasTitle) {
+              return `
+                <div class="flex items-center justify-between text-xs px-3 py-1.5 rounded-xl bg-[#F8F6FA] text-[#B39EB5] border border-dashed border-[#E6D6FF]">
+                  <span class="font-extrabold">🔒 ？？？</span>
+                  <span class="text-[10px] font-bold">達成: ${t.count}回</span>
+                </div>
+              `;
+            }
+            const appearance = getTitleBadgeAppearance(charDef, t.count);
+            const iconSymbol = (t.count === 15 || t.count === 20) ? '🌈' : (t.count === 10 ? '👑' : '🏅');
+            return `
+              <div class="flex items-center justify-between text-xs px-3 py-1.5 rounded-xl ${appearance.className}" style="${appearance.styleAttr}">
+                <span class="font-black tracking-wide">${iconSymbol} ${t.title}</span>
+                <span class="text-[10px] font-extrabold opacity-90 shrink-0 ml-2">達成: ${t.count}回</span>
+              </div>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full border border-white shadow-2xs" style="background-color: ${charDef.themeColor}"></span>
+                <h4 class="text-sm font-black text-[#55434C]">${charDef.name} の称号</h4>
+              </div>
+              <span class="text-[10px] font-bold text-[#7A6570]">${progress.clearCount}回 / ${nextGoalText}</span>
+            </div>
+            <div class="space-y-1.5">${titlesHtml}</div>
           `;
         }
         container.appendChild(card);
@@ -2469,6 +2952,88 @@
     }
 
     // ==========================================
+    // プロフィールモーダル描画・プレビュー更新
+    // ==========================================
+    function renderProfileModal() {
+      const nameInput = document.getElementById('profile-name-input');
+      const iconSelect = document.getElementById('profile-icon-select');
+      const title1Select = document.getElementById('profile-title1-select');
+      const title2Select = document.getElementById('profile-title2-select');
+
+      nameInput.value = gameState.profile.name || 'マナの魔法使い';
+
+      // アイコン選択肢（解放済みのお客さん）
+      iconSelect.innerHTML = '';
+      CHARACTER_ORDER.forEach(charId => {
+        const charDef = NAMED_CHARACTERS[charId];
+        if (!isCharacterRevealedInEncyclopedia(charId)) return;
+        const opt = document.createElement('option');
+        opt.value = charId;
+        opt.textContent = charDef.name;
+        if (gameState.profile.iconCharId === charId) opt.selected = true;
+        iconSelect.appendChild(opt);
+      });
+      if (iconSelect.options.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = 'yuki';
+        opt.textContent = NAMED_CHARACTERS.yuki.name;
+        iconSelect.appendChild(opt);
+      }
+
+      // 称号選択肢（獲得済みの称号）
+      const unlockedTitles = getUnlockedTitlesList();
+      [title1Select, title2Select].forEach((sel, idx) => {
+        const currentVal = idx === 0 ? gameState.profile.title1 : gameState.profile.title2;
+        sel.innerHTML = '<option value="">（なし）</option>';
+        unlockedTitles.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t.key;
+          opt.textContent = t.label;
+          if (currentVal === t.key) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+
+      updateProfilePreview();
+    }
+
+    function updateProfilePreview() {
+      const charDef = NAMED_CHARACTERS[gameState.profile.iconCharId] || NAMED_CHARACTERS.yuki;
+      const ringEl = document.getElementById('preview-avatar-ring');
+      const innerEl = document.getElementById('preview-avatar-inner');
+      const nameEl = document.getElementById('preview-player-name');
+      const delEl = document.getElementById('preview-deliveries');
+      const titlesArea = document.getElementById('preview-titles-area');
+
+      ringEl.style.backgroundColor = charDef.themeColor;
+      innerEl.innerHTML = createSimpleAssetHtml(charDef.file, charDef.fallbackSvg, charDef.name);
+      nameEl.textContent = gameState.profile.name || 'マナの魔法使い';
+      delEl.textContent = gameState.totalDeliveries;
+
+      const unlockedTitles = getUnlockedTitlesList();
+      titlesArea.innerHTML = '';
+      [gameState.profile.title1, gameState.profile.title2].forEach(key => {
+        if (!key) return;
+        const found = unlockedTitles.find(t => t.key === key);
+        if (!found) return;
+        const badge = document.createElement('div');
+        if (found.isRainbow) {
+          badge.className = 'px-3 py-1 rounded-xl text-xs font-black text-center title-badge-rainbow';
+          badge.textContent = `🌈 ${found.title}`;
+        } else if (found.charDef) {
+          const appearance = getTitleBadgeAppearance(found.charDef, found.count);
+          badge.className = `px-3 py-1 rounded-xl text-xs font-black text-center ${appearance.className}`;
+          badge.style = appearance.styleAttr;
+          badge.textContent = `🏅 ${found.title}`;
+        } else {
+          badge.className = 'px-3 py-1 rounded-xl text-xs font-black text-center bg-[#FFF5FA] border border-[#FFB8D6] text-[#55434C]';
+          badge.textContent = `✨ ${found.title}`;
+        }
+        titlesArea.appendChild(badge);
+      });
+    }
+
+    // ==========================================
     // 14. イベントリスナー初期化
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
@@ -2530,6 +3095,138 @@
 
       document.getElementById('close-encyclopedia-btn').addEventListener('click', () => {
         document.getElementById('encyclopedia-modal').classList.add('hidden');
+      });
+
+      document.getElementById('open-profile-btn').addEventListener('click', () => {
+        renderProfileModal();
+        document.getElementById('profile-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-profile-btn').addEventListener('click', () => {
+        document.getElementById('profile-modal').classList.add('hidden');
+      });
+      document.getElementById('profile-name-input').addEventListener('input', (e) => {
+        gameState.profile.name = e.target.value;
+        saveGame();
+        updateProfilePreview();
+      });
+      document.getElementById('profile-icon-select').addEventListener('change', (e) => {
+        gameState.profile.iconCharId = e.target.value;
+        saveGame();
+        updateProfilePreview();
+      });
+      document.getElementById('profile-title1-select').addEventListener('change', (e) => {
+        gameState.profile.title1 = e.target.value;
+        saveGame();
+        updateProfilePreview();
+      });
+      document.getElementById('profile-title2-select').addEventListener('change', (e) => {
+        gameState.profile.title2 = e.target.value;
+        saveGame();
+        updateProfilePreview();
+      });
+
+      document.getElementById('save-profile-image-btn').addEventListener('click', () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 720;
+        canvas.height = 420;
+        const ctx = canvas.getContext('2d');
+
+        // 背景グラデーション
+        const grad = ctx.createLinearGradient(0, 0, 720, 420);
+        grad.addColorStop(0, '#FFF0F7');
+        grad.addColorStop(0.5, '#FFFFFF');
+        grad.addColorStop(1, '#F3EBFF');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 720, 420);
+
+        // 外枠
+        ctx.strokeStyle = '#FFB8D6';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(18, 18, 684, 384);
+
+        const charDef = NAMED_CHARACTERS[gameState.profile.iconCharId] || NAMED_CHARACTERS.yuki;
+        const drawTextAndDownload = () => {
+          ctx.fillStyle = '#9F7AEA';
+          ctx.font = 'bold 22px "Zen Maru Gothic", sans-serif';
+          ctx.fillText('マナの魔法雑貨店 プロフィール', 200, 92);
+
+          ctx.fillStyle = '#55434C';
+          ctx.font = '900 40px "Zen Maru Gothic", sans-serif';
+          ctx.fillText(gameState.profile.name || 'マナの魔法使い', 200, 148);
+
+          ctx.fillStyle = '#FF6392';
+          ctx.font = 'bold 24px "Zen Maru Gothic", sans-serif';
+          ctx.fillText(`累計納品: ${gameState.totalDeliveries}件`, 200, 190);
+
+          const unlockedTitles = getUnlockedTitlesList();
+          let y = 260;
+          [gameState.profile.title1, gameState.profile.title2].forEach(key => {
+            if (!key) return;
+            const found = unlockedTitles.find(t => t.key === key);
+            if (!found) return;
+            ctx.fillStyle = '#FFF5FA';
+            ctx.fillRect(60, y - 34, 600, 50);
+            ctx.strokeStyle = found.isRainbow ? '#FF7AA8' : (found.charDef ? found.charDef.themeColor : (found.color || '#D3B8FF'));
+            ctx.lineWidth = 3;
+            ctx.strokeRect(60, y - 34, 600, 50);
+
+            ctx.fillStyle = '#55434C';
+            ctx.font = 'bold 24px "Zen Maru Gothic", sans-serif';
+            ctx.fillText(found.title, 85, y);
+            y += 68;
+          });
+
+          try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = 'mana_shop_profile.png';
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('📸 プロフィール画像を保存しました！');
+          } catch (err) {
+            console.warn('画像保存エラー:', err);
+            showToast('⚠️ 画像の保存に失敗しました（ローカル画像制限の可能性があります）');
+          }
+        };
+
+        const img = new Image();
+        img.onload = () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(116, 130, 62, 0, Math.PI * 2);
+          ctx.fillStyle = charDef.themeColor;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(116, 130, 54, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(img, 62, 76, 108, 108);
+          ctx.restore();
+          drawTextAndDownload();
+        };
+        img.onerror = () => {
+          const previewImg = document.querySelector('#preview-avatar-inner img');
+          if (previewImg && previewImg.complete && previewImg.naturalWidth > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(116, 130, 62, 0, Math.PI * 2);
+            ctx.fillStyle = charDef.themeColor;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(116, 130, 54, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(previewImg, 62, 76, 108, 108);
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(116, 130, 60, 0, Math.PI * 2);
+            ctx.fillStyle = charDef.themeColor;
+            ctx.fill();
+          }
+          drawTextAndDownload();
+        };
+        img.src = `./images/${charDef.file}`;
       });
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
