@@ -653,6 +653,18 @@
       </div>
     </div>
 
+    <!-- iOS向け長押し保存用モーダル -->
+    <div id="save-image-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/65 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-[#FFB8D6] p-4 text-center shadow-2xl anim-pop">
+        <h3 class="text-sm font-black text-[#55434C] mb-1">プロフィール画像ができました！</h3>
+        <p class="text-[11px] font-bold text-[#88747E] mb-3">画像を長押しして「写真に保存」を選んでね</p>
+        <img id="save-image-preview" src="" alt="プロフィール画像" class="w-full rounded-2xl border-2 border-[#FFD6E8] shadow-xs mb-3" />
+        <button id="close-save-image-btn" class="btn-purple w-full py-2 rounded-2xl font-black text-[#55434C] text-xs">
+          閉じる
+        </button>
+      </div>
+    </div>
+
     <!-- データ初期化確認モーダル -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/55 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-xs rounded-3xl border-4 border-[#E6D6FF] p-5 text-center shadow-xl anim-pop">
@@ -3178,6 +3190,32 @@
 
           try {
             const dataUrl = canvas.toDataURL('image/png');
+            const isIOS = /iP(hone|ad|od)/i.test(navigator.userAgent);
+
+            // iOS等：Web Share API で「画像を保存（写真アプリ）」を直接開く
+            if (isIOS && navigator.canShare) {
+              canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const file = new File([blob], 'mana_shop_profile.png', { type: 'image/png' });
+                if (navigator.canShare({ files: [file] })) {
+                  try {
+                    await navigator.share({
+                      files: [file],
+                      title: 'マナの魔法雑貨店 プロフィール'
+                    });
+                    return;
+                  } catch (shareErr) {
+                    if (shareErr.name === 'AbortError') return;
+                  }
+                }
+                // 共有非対応・エラー時は長押し保存モーダルを表示
+                document.getElementById('save-image-preview').src = dataUrl;
+                document.getElementById('save-image-modal').classList.remove('hidden');
+              }, 'image/png');
+              return;
+            }
+
+            // PC・Android：通常ダウンロード
             const link = document.createElement('a');
             link.download = 'mana_shop_profile.png';
             link.href = dataUrl;
@@ -3249,6 +3287,10 @@
 
       document.getElementById('close-reward-btn').addEventListener('click', () => {
         document.getElementById('reward-modal').classList.add('hidden');
+      });
+
+      document.getElementById('close-save-image-btn').addEventListener('click', () => {
+        document.getElementById('save-image-modal').classList.add('hidden');
       });
 
       document.getElementById('reset-data-btn').addEventListener('click', () => {
