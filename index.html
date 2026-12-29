@@ -2359,14 +2359,14 @@
       innerEl.innerHTML = createSimpleAssetHtml(cust.file, cust.fallbackSvg, cust.name);
 
       if (cust.rarity === 'super_rare') {
-        badgeEl.textContent = '🌈 激レア来店';
-        badgeEl.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-md title-badge-rainbow';
+        badgeEl.textContent = '🌈 激レア';
+        badgeEl.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-md title-badge-rainbow shrink-0 whitespace-nowrap leading-none';
       } else if (cust.rarity === 'rare') {
-        badgeEl.textContent = '🌟 レア来店';
-        badgeEl.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#FFE066] to-[#FFB8D6] text-[#55434C]';
+        badgeEl.textContent = '🌟 レア';
+        badgeEl.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#FFE066] to-[#FFB8D6] text-[#55434C] shrink-0 whitespace-nowrap leading-none';
       } else {
-        badgeEl.textContent = '来店中';
-        badgeEl.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#F3E8FF] text-[#7C5C99]';
+        badgeEl.textContent = '';
+        badgeEl.className = 'hidden';
       }
 
       const charDef = NAMED_CHARACTERS[cust.charId];
