@@ -1127,7 +1127,14 @@
         unlockCategory: 'paper',
         unlockAllCategories: true,
         unlockDesc: '全カテゴリ解放後',
-        wantMode: 'all_unlocked',
+        wantMode: 'list',
+        wants: [
+          { cat: 'toy', level: 2 },     // 積み木
+          { cat: 'clothes', level: 2 }, // リボンの髪飾り
+          { cat: 'toy', level: 4 },     // うさぎのぬいぐるみ
+          { cat: 'flower', level: 1 },  // 花の種
+          { cat: 'sweets', level: 1 }   // キャンディ
+        ],
         titles: buildCharacterTitles('リリ', '思考を読み取る魔法', { 20: '友情の渇望' }),
         fallbackSvg: ''
       },
