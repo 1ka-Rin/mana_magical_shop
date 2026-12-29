@@ -1694,6 +1694,7 @@
           <img 
             src="./images/${item.file}" 
             alt="${item.name}" 
+            decoding="async"
             class="w-full h-full object-contain rounded-lg"
             onerror="this.style.display='none';"
           />
@@ -1707,11 +1708,43 @@
           <img 
             src="./images/${filename}" 
             alt="${altText}" 
+            decoding="async"
             class="w-full h-full object-contain rounded-lg"
             onerror="this.style.display='none';"
           />
         </div>
       `;
+    }
+
+    // 画像の先読み（プリロード）用キャッシュ
+    const preloadedImages = [];
+    function preloadAllImages() {
+      const urls = new Set();
+      // 全カテゴリのアイテム画像
+      CATEGORY_ORDER.forEach(catId => {
+        const items = CATEGORIES[catId].items;
+        for (let lv = 1; lv <= MAX_ITEM_LEVEL; lv++) {
+          if (items[lv] && items[lv].file) {
+            urls.add(`./images/${items[lv].file}`);
+          }
+        }
+      });
+      // 全キャラクター画像
+      CHARACTER_ORDER.forEach(charId => {
+        const charDef = NAMED_CHARACTERS[charId];
+        if (charDef && charDef.file) {
+          urls.add(`./images/${charDef.file}`);
+        }
+      });
+      // マナのアイコン画像
+      urls.add('./images/mana.png');
+
+      urls.forEach(url => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        preloadedImages.push(img);
+      });
     }
 
     // ==========================================
@@ -3112,6 +3145,8 @@
       loadGame();
       renderAll();
       setupPointerEvents();
+      // 初回描画を妨げないよう、バックグラウンドで画像を先読み
+      setTimeout(preloadAllImages, 300);
 
       document.getElementById('order-bubble').addEventListener('click', handleDeliverOrder);
 
