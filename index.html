@@ -505,8 +505,9 @@
           </div>
         </div>
         <div class="text-[9px] text-gray-400 text-center leading-tight pt-0.5 pb-1">
-          <p>このゲームは魔法少女ミライユメイカーの二次創作です。</p>
-          <p>special thanks to mirai you makers.</p>
+          <p>このゲームは二次創作です。</p>
+          <p>このゲームにはAI生成コンテンツが含まれます。</p>
+          <p>special thanks : mirai you maker / 創作ひろば</p>
         </div>
       </footer>
     </main>
@@ -551,9 +552,14 @@
         <!-- モーダルフッター -->
         <div class="px-4 py-2.5 bg-[#FFF9FC] border-t border-[#E6D6FF] flex items-center justify-between text-xs text-[#88747E] shrink-0">
           <span>※オートセーブ対応</span>
-          <button id="reset-data-btn" class="text-[#9F7AEA] underline hover:text-[#FF6392] font-bold">
-            データを初期化
-          </button>
+          <div class="flex items-center gap-3">
+            <button id="open-transfer-btn" class="text-[#FF6392] underline hover:text-[#FF7AA8] font-bold">
+              データ引き継ぎ
+            </button>
+            <button id="reset-data-btn" class="text-[#9F7AEA] underline hover:text-[#FF6392] font-bold">
+              データを初期化
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -635,33 +641,73 @@
             </div>
 
             <div>
-              <label class="block text-xs font-extrabold text-[#55434C] mb-1">称号 1</label>
+              <label class="block text-xs font-extrabold text-[#55434C] mb-1">表示する称号 1</label>
               <select id="profile-title1-select" class="w-full px-3 py-2 rounded-xl border-2 border-[#E6D6FF] text-xs font-bold text-[#55434C] bg-white focus:outline-none focus:border-[#9F7AEA]"></select>
             </div>
 
             <div>
-              <label class="block text-xs font-extrabold text-[#55434C] mb-1">称号 2</label>
+              <label class="block text-xs font-extrabold text-[#55434C] mb-1">表示する称号 2</label>
               <select id="profile-title2-select" class="w-full px-3 py-2 rounded-xl border-2 border-[#E6D6FF] text-xs font-bold text-[#55434C] bg-white focus:outline-none focus:border-[#9F7AEA]"></select>
             </div>
-          </div>
 
-          <button id="save-profile-image-btn" class="btn-yumekawa w-full py-2.5 rounded-2xl font-black text-[#55434C] text-sm flex items-center justify-center gap-1.5">
-            <span>📸</span>
-            <span>プロフィールを画像として保存</span>
-          </button>
+            <button id="save-profile-image-btn" class="btn-yumekawa w-full py-2.5 rounded-2xl font-black text-[#55434C] text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <span>📸</span>
+              <span>プロフィールを画像として保存</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- iOS向け長押し保存用モーダル -->
-    <div id="save-image-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <!-- iOS向け 長押し画像保存モーダル -->
+    <div id="save-image-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-[#FFB8D6] p-4 text-center shadow-2xl anim-pop">
-        <h3 class="text-sm font-black text-[#55434C] mb-1">プロフィール画像ができました！</h3>
-        <p class="text-[11px] font-bold text-[#88747E] mb-3">画像を長押しして「写真に保存」を選んでね</p>
-        <img id="save-image-preview" src="" alt="プロフィール画像" class="w-full rounded-2xl border-2 border-[#FFD6E8] shadow-xs mb-3" />
-        <button id="close-save-image-btn" class="btn-purple w-full py-2 rounded-2xl font-black text-[#55434C] text-xs">
+        <h3 class="text-base font-black text-[#55434C] mb-1">📸 画像を保存</h3>
+        <p class="text-[11px] font-bold text-[#88747E] mb-3 leading-relaxed">
+          下の画像を長押しして<br>「写真に保存」を選んでね！
+        </p>
+        <div class="rounded-2xl overflow-hidden border-2 border-[#FFD6E8] bg-[#FFF9FC]">
+          <img id="save-image-preview" src="" alt="プロフィール画像プレビュー" class="w-full h-auto block" />
+        </div>
+        <button id="close-save-image-btn" class="btn-purple w-full mt-3 py-2 rounded-2xl font-black text-[#55434C] text-xs">
           閉じる
         </button>
+      </div>
+    </div>
+
+    <!-- データ引き継ぎモーダル -->
+    <div id="transfer-modal" class="hidden fixed inset-0 z-50 bg-[#55434C]/55 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl border-4 border-[#FFB8D6] p-5 shadow-2xl anim-pop">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-black text-[#55434C]">🔑 データ引き継ぎ</h3>
+          <button id="close-transfer-btn" class="w-7 h-7 rounded-full bg-[#FFF0F6] border border-[#FFB8D6] flex items-center justify-center font-black text-[#FF6392] text-xs">
+            ✕
+          </button>
+        </div>
+
+        <p class="text-[11px] font-black text-red-600 text-center bg-red-50 border border-red-200 rounded-xl py-1.5 px-2 mt-1">
+          引き続きコードを他人に共有しないでください！
+        </p>
+
+        <div class="space-y-3 mt-3">
+          <!-- 発行（コピー） -->
+          <div class="bg-[#FFF9FC] p-3 rounded-2xl border border-[#FFD6E8]">
+            <p class="text-[11px] font-extrabold text-[#55434C] mb-1.5">📤 引き継ぎコードを発行する</p>
+            <textarea id="export-code-area" readonly rows="3" placeholder="ボタンを押すとコードが表示されます" class="w-full p-2 rounded-xl border border-[#E6D6FF] bg-white text-[10px] font-mono text-[#55434C] break-all focus:outline-none"></textarea>
+            <button id="copy-export-code-btn" class="btn-yumekawa w-full mt-2 py-2 rounded-xl font-black text-[#55434C] text-xs">
+              コードを発行してコピー
+            </button>
+          </div>
+
+          <!-- 入力（復元） -->
+          <div class="bg-[#F6F0FF] p-3 rounded-2xl border border-[#D3B8FF]">
+            <p class="text-[11px] font-extrabold text-[#55434C] mb-1.5">📥 引き継ぎコードを入力する</p>
+            <textarea id="import-code-area" rows="3" placeholder="ここに引き継ぎコードを貼り付けてね" class="w-full p-2 rounded-xl border border-[#D3B8FF] bg-white text-[10px] font-mono text-[#55434C] break-all focus:outline-none"></textarea>
+            <button id="import-code-btn" class="btn-purple w-full mt-2 py-2 rounded-xl font-black text-[#55434C] text-xs">
+              データを復元する
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -671,14 +717,16 @@
         <div class="text-2xl mb-2">🧹</div>
         <h3 class="text-base font-black text-[#55434C]">データの初期化</h3>
         <p class="text-xs font-bold text-[#88747E] mt-2 leading-relaxed">
-          盤面や図鑑の記録、親愛度がすべて最初の状態に戻ります。よろしいですか？
+          盤面や図鑑の記録、親愛度がすべて最初の状態に戻ります。<br>
+          <span class="text-[#FF6392]">「5秒長押し」</span>すると初期化されます。
         </p>
         <div class="grid grid-cols-2 gap-2.5 mt-4">
           <button id="confirm-cancel-btn" class="py-2 rounded-xl bg-[#F3E8FF] text-[#55434C] font-extrabold text-xs">
             やめる
           </button>
-          <button id="confirm-ok-btn" class="py-2 rounded-xl bg-[#FF7AA8] text-white font-extrabold text-xs">
-            初期化する
+          <button id="confirm-ok-btn" class="relative overflow-hidden py-2 rounded-xl bg-[#FF7AA8] text-white font-extrabold text-xs select-none touch-none">
+            <span id="confirm-ok-progress" class="absolute inset-y-0 left-0 bg-[#E11D48]/50 w-0 pointer-events-none"></span>
+            <span id="confirm-ok-label" class="relative z-10">5秒長押しで初期化</span>
           </button>
         </div>
       </div>
@@ -3474,23 +3522,142 @@
         document.getElementById('save-image-modal').classList.add('hidden');
       });
 
+      // データ引き継ぎモーダル開閉＆処理
+      document.getElementById('open-transfer-btn').addEventListener('click', () => {
+        document.getElementById('export-code-area').value = '';
+        document.getElementById('import-code-area').value = '';
+        document.getElementById('transfer-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('close-transfer-btn').addEventListener('click', () => {
+        document.getElementById('transfer-modal').classList.add('hidden');
+      });
+
+      document.getElementById('copy-export-code-btn').addEventListener('click', async () => {
+        try {
+          const jsonStr = JSON.stringify(gameState);
+          const utf8Bytes = new TextEncoder().encode(jsonStr);
+          let binaryStr = '';
+          utf8Bytes.forEach(b => { binaryStr += String.fromCharCode(b); });
+          const code = btoa(binaryStr);
+
+          const area = document.getElementById('export-code-area');
+          area.value = code;
+          area.select();
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+          } else {
+            document.execCommand('copy');
+          }
+          playSound('spawn');
+          showToast('📋 引き継ぎコードをコピーしました！');
+        } catch (err) {
+          console.warn('エクスポートエラー:', err);
+          showToast('⚠️ コードの発行に失敗しました');
+        }
+      });
+
+      document.getElementById('import-code-btn').addEventListener('click', () => {
+        const rawCode = document.getElementById('import-code-area').value.trim();
+        if (!rawCode) {
+          playSound('error');
+          showToast('⚠️ 引き継ぎコードを入力してください');
+          return;
+        }
+        try {
+          const binaryStr = atob(rawCode);
+          const bytes = new Uint8Array(binaryStr.length);
+          for (let i = 0; i < binaryStr.length; i++) {
+            bytes[i] = binaryStr.charCodeAt(i);
+          }
+          const jsonStr = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(jsonStr);
+
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.board)) {
+            throw new Error('Invalid save format');
+          }
+
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          loadGame();
+          renderAll();
+          renderEncyclopediaTab(currentTab);
+          document.getElementById('transfer-modal').classList.add('hidden');
+          document.getElementById('encyclopedia-modal').classList.add('hidden');
+          playSound('unlock');
+          showToast('✨ データを復元しました！');
+        } catch (err) {
+          console.warn('インポートエラー:', err);
+          playSound('error');
+          showToast('⚠️ 無効な引き継ぎコードです');
+        }
+      });
+
       document.getElementById('reset-data-btn').addEventListener('click', () => {
         document.getElementById('confirm-modal').classList.remove('hidden');
       });
 
+      // 5秒長押しで初期化処理
+      const confirmOkBtn = document.getElementById('confirm-ok-btn');
+      const confirmOkProgress = document.getElementById('confirm-ok-progress');
+      const confirmOkLabel = document.getElementById('confirm-ok-label');
+      let resetHoldTimer = null;
+      let resetHoldRaf = null;
+      let resetHoldStart = 0;
+      const RESET_HOLD_MS = 5000;
+
+      const cancelResetHold = () => {
+        if (resetHoldTimer) {
+          clearTimeout(resetHoldTimer);
+          resetHoldTimer = null;
+        }
+        if (resetHoldRaf) {
+          cancelAnimationFrame(resetHoldRaf);
+          resetHoldRaf = null;
+        }
+        confirmOkProgress.style.width = '0%';
+        confirmOkLabel.textContent = '5秒長押しで初期化';
+      };
+
+      const startResetHold = (e) => {
+        e.preventDefault();
+        cancelResetHold();
+        resetHoldStart = performance.now();
+
+        const updateProgress = (now) => {
+          const elapsed = now - resetHoldStart;
+          const ratio = Math.min(1, elapsed / RESET_HOLD_MS);
+          confirmOkProgress.style.width = `${ratio * 100}%`;
+          const remainSec = Math.max(0, Math.ceil((RESET_HOLD_MS - elapsed) / 1000));
+          confirmOkLabel.textContent = `あと ${remainSec} 秒…`;
+          if (elapsed < RESET_HOLD_MS) {
+            resetHoldRaf = requestAnimationFrame(updateProgress);
+          }
+        };
+        resetHoldRaf = requestAnimationFrame(updateProgress);
+
+        resetHoldTimer = setTimeout(() => {
+          cancelResetHold();
+          localStorage.removeItem(STORAGE_KEY);
+          initNewGame();
+          renderAll();
+          renderEncyclopediaTab(currentTab);
+          document.getElementById('confirm-modal').classList.add('hidden');
+          document.getElementById('encyclopedia-modal').classList.add('hidden');
+          showToast('🧹 データを初期化しました');
+        }, RESET_HOLD_MS);
+      };
+
       document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        cancelResetHold();
         document.getElementById('confirm-modal').classList.add('hidden');
       });
 
-      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
-        initNewGame();
-        renderAll();
-        renderEncyclopediaTab(currentTab);
-        document.getElementById('confirm-modal').classList.add('hidden');
-        document.getElementById('encyclopedia-modal').classList.add('hidden');
-        showToast('🧹 データを初期化しました');
-      });
+      confirmOkBtn.addEventListener('pointerdown', startResetHold);
+      confirmOkBtn.addEventListener('pointerup', cancelResetHold);
+      confirmOkBtn.addEventListener('pointerleave', cancelResetHold);
+      confirmOkBtn.addEventListener('pointercancel', cancelResetHold);
+      confirmOkBtn.addEventListener('contextmenu', (e) => e.preventDefault());
     });
   </script>
 </body>
