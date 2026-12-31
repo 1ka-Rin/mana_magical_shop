@@ -428,24 +428,24 @@
     <main class="flex-1 flex flex-col justify-between px-3 py-2 sm:px-5 sm:py-2.5 overflow-y-auto">
       
       <!-- お客さん＆オーダー吹き出しエリア -->
-      <section class="w-full max-w-[410px] mx-auto mb-1.5 shrink-0">
-        <div class="flex items-center gap-2.5 bg-white/85 p-2.5 rounded-3xl border-2 border-[#E6D6FF] shadow-xs">
+      <section class="w-full max-w-[410px] mx-auto mb-1 shrink-0">
+        <div class="flex items-center gap-2 bg-white/85 px-2.5 py-2 rounded-3xl border-2 border-[#E6D6FF] shadow-xs">
           <!-- お客さんアイコン -->
-          <div class="flex flex-col items-center shrink-0 w-20">
-            <div id="customer-avatar-ring" class="w-16 h-16 rounded-full p-1 shadow-md transition-colors duration-300 flex items-center justify-center bg-[#FFD6E8]">
+          <div class="flex flex-col items-center shrink-0 w-[68px]">
+            <div id="customer-avatar-ring" class="w-14 h-14 rounded-full p-1 shadow-md transition-colors duration-300 flex items-center justify-center bg-[#FFD6E8]">
               <div id="customer-avatar-inner" class="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center relative">
                 <!-- JSで描画 -->
               </div>
             </div>
-            <span id="customer-name-tag" class="mt-1 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white border border-[#E6D6FF] text-[#55434C] truncate max-w-full text-center shadow-2xs">
+            <span id="customer-name-tag" class="mt-0.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white border border-[#E6D6FF] text-[#55434C] truncate max-w-full text-center shadow-2xs leading-tight">
               お客さん
             </span>
           </div>
 
           <!-- 吹き出し（欲しいアイテム） -->
-          <div id="order-bubble" class="speech-bubble flex-1 min-w-0 px-2.5 py-2 flex items-center justify-between gap-2 h-[104px] overflow-hidden">
+          <div id="order-bubble" class="speech-bubble flex-1 min-w-0 px-2.5 py-1.5 flex items-center justify-between gap-2 h-[88px] overflow-hidden">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-              <div id="order-item-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 flex items-center justify-center shrink-0 p-1 transition-colors">
+              <div id="order-item-icon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border-2 flex items-center justify-center shrink-0 p-1 transition-colors">
                 <!-- JSで欲しいアイテム画像を描画 -->
               </div>
               <div class="min-w-0 flex-1 flex flex-col justify-center gap-0.5 leading-tight">
